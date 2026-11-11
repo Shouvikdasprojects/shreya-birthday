@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" width="100%" height="100%">
+  <defs>
+    <!-- Soft Sakura Petal Gradient -->
+    <radialGradient id="sakuraPetalGrad" cx="50%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.95"/>
+      <stop offset="25%" stop-color="#ffeef2" stop-opacity="0.95"/>
+      <stop offset="60%" stop-color="#ffb3c6" stop-opacity="0.92"/>
+      <stop offset="85%" stop-color="#ff8fab" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#fb6f92" stop-opacity="0.88"/>
+    </radialGradient>
+
+    <!-- Center Blossom Glow -->
+    <radialGradient id="sakuraCoreGrad" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="35%" stop-color="#ffccd5"/>
+      <stop offset="70%" stop-color="#ff758f"/>
+      <stop offset="100%" stop-color="#c9184a"/>
+    </radialGradient>
+
+    <!-- Delicate Glow Filter -->
+    <filter id="sakuraSoftGlow" x="-25%" y="-25%" width="150%" height="150%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="4"/>
+      <feOffset dx="0" dy="5" result="offsetblur"/>
+      <feFlood flood-color="#ff4d6d" flood-opacity="0.28"/>
+      <feComposite in2="offsetblur" operator="in"/>
+      <feMerge>
+        <feMergeNode/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <g filter="url(#sakuraSoftGlow)" transform="translate(80, 80)">
+    <!-- 5 Realistic Cherry Blossom Petals with Notched Tips -->
+    <g id="petal-group">
+      <!-- Petal 1 (top) -->
+      <path d="M 0 0 C -22 -22 -32 -52 -10 -68 C -3 -73 0 -64 0 -64 C 0 -64 3 -73 10 -68 C 32 -52 22 -22 0 0 Z" fill="url(#sakuraPetalGrad)" />
+      <!-- Petal 2 (top right 72deg) -->
+      <path d="M 0 0 C -22 -22 -32 -52 -10 -68 C -3 -73 0 -64 0 -64 C 0 -64 3 -73 10 -68 C 32 -52 22 -22 0 0 Z" fill="url(#sakuraPetalGrad)" transform="rotate(72)" />
+      <!-- Petal 3 (bottom right 144deg) -->
+      <path d="M 0 0 C -22 -22 -32 -52 -10 -68 C -3 -73 0 -64 0 -64 C 0 -64 3 -73 10 -68 C 32 -52 22 -22 0 0 Z" fill="url(#sakuraPetalGrad)" transform="rotate(144)" />
+      <!-- Petal 4 (bottom left 216deg) -->
+      <path d="M 0 0 C -22 -22 -32 -52 -10 -68 C -3 -73 0 -64 0 -64 C 0 -64 3 -73 10 -68 C 32 -52 22 -22 0 0 Z" fill="url(#sakuraPetalGrad)" transform="rotate(216)" />
+      <!-- Petal 5 (top left 288deg) -->
+      <path d="M 0 0 C -22 -22 -32 -52 -10 -68 C -3 -73 0 -64 0 -64 C 0 -64 3 -73 10 -68 C 32 -52 22 -22 0 0 Z" fill="url(#sakuraPetalGrad)" transform="rotate(288)" />
+    </g>
+
+    <!-- Translucent Overlay Petal Veins for depth -->
+    <g opacity="0.3" stroke="#e01e37" stroke-width="0.8" fill="none">
+      <path d="M 0 0 Q -3 -30 0 -58" />
+      <path d="M 0 0 Q -3 -30 0 -58" transform="rotate(72)" />
+      <path d="M 0 0 Q -3 -30 0 -58" transform="rotate(144)" />
+      <path d="M 0 0 Q -3 -30 0 -58" transform="rotate(216)" />
+      <path d="M 0 0 Q -3 -30 0 -58" transform="rotate(288)" />
+    </g>
+
+    <!-- Central Floral Halo -->
+    <circle cx="0" cy="0" r="18" fill="url(#sakuraCoreGrad)" opacity="0.92" />
+    <circle cx="0" cy="0" r="6" fill="#ffd166" opacity="0.95" />
+
+    <!-- Stamens and Anthers -->
+    <g stroke="#a4133c" stroke-width="1.2" stroke-linecap="round" opacity="0.85">
+      <line x1="0" y1="0" x2="0" y2="-20" />
+      <line x1="0" y1="0" x2="19" y2="-7" />
+      <line x1="0" y1="0" x2="12" y2="16" />
+      <line x1="0" y1="0" x2="-12" y2="16" />
+      <line x1="0" y1="0" x2="-19" y2="-7" />
+
+      <line x1="0" y1="0" x2="10" y2="-17" />
+      <line x1="0" y1="0" x2="18" y2="7" />
+      <line x1="0" y1="0" x2="0" y2="20" />
+      <line x1="0" y1="0" x2="-18" y2="7" />
+      <line x1="0" y1="0" x2="-10" y2="-17" />
+    </g>
+
+    <!-- Golden Pollen Tips -->
+    <g fill="#ffb703" stroke="#d00000" stroke-width="0.4">
+      <circle cx="0" cy="-21" r="2.2" />
+      <circle cx="19.5" cy="-7.5" r="2.2" />
+      <circle cx="12.5" cy="16.5" r="2.2" />
+      <circle cx="-12.5" cy="16.5" r="2.2" />
+      <circle cx="-19.5" cy="-7.5" r="2.2" />
+
+      <circle cx="10.5" cy="-17.5" r="1.8" />
+      <circle cx="18.5" cy="7.5" r="1.8" />
+      <circle cx="0" cy="21" r="1.8" />
+      <circle cx="-18.5" cy="7.5" r="1.8" />
+      <circle cx="-10.5" cy="-17.5" r="1.8" />
+    </g>
+  </g>
+</svg>

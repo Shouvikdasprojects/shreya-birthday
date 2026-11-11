@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=5.0">
+    <meta name="theme-color" content="#07070a">
+    <meta name="robots" content="noindex,nofollow">
+    <title>A little something for you</title>
+
+    <!-- Neutral Open Graph Metadata -->
+    <meta property="og:title" content="A little something for you">
+    <meta property="og:description" content="Open it at midnight">
+    <meta property="og:type" content="website">
+
+    <!-- Google Typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Dancing+Script:wght@500;700&family=Great+Vibes&family=Montserrat:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,800;0,900;1,600;1,800&family=Special+Elite&display=swap"
+        rel="stylesheet">
+
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- Cinematic Letterbox (2.39:1) Bars -->
+    <div class="letterbox-bar letterbox-top" id="letterbox-top" aria-hidden="true"></div>
+    <div class="letterbox-bar letterbox-bottom" id="letterbox-bottom" aria-hidden="true"></div>
+
+    <!-- Grain & Vignette Cinematic Atmosphere -->
+    <div class="cinematic-grain" aria-hidden="true"></div>
+    <div class="cinematic-vignette" aria-hidden="true"></div>
+
+    <!-- GPU Accelerated Background Particles Canvas -->
+    <canvas id="particle-canvas" aria-hidden="true"></canvas>
+    <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+
+    <!-- Top Navigation Controls -->
+    <div class="top-controls-bar">
+        <button id="music-retry-chip" class="music-retry-chip" style="display: none;" onclick="retryMusic()" aria-label="Retry Music">
+            <span>⚠️ Tap to retry music</span>
+        </button>
+        <button id="audio-toggle-btn" class="audio-toggle-btn" aria-label="Toggle Sound" onclick="toggleAudio()">
+            <span class="eq-bars" aria-hidden="true">
+                <span class="eq-bar"></span>
+                <span class="eq-bar"></span>
+                <span class="eq-bar"></span>
+            </span>
+            <span id="audio-btn-label">Music Off</span>
+        </button>
+    </div>
+
+    <!-- Background Audio Element (Local Theme MP3 Fallback) -->
+    <audio id="bg-audio" loop preload="auto">
+        <source src="song/theme.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- ==========================================================================
+         SCENE 0: COUNTDOWN & PREMIERE GATEKEEPER (DEFAULT FIRST SCREEN)
+         ========================================================================== -->
+    <section id="scene-countdown" class="scene active">
+        <div class="glass-box">
+            <div class="badge-drama">🎬 WORLD PREMIERE</div>
+            <p class="premiere-tag">The 20th Chapter Awaits</p>
+            <h1 class="countdown-title">Not yet...</h1>
+            <p class="countdown-subtitle">The movie premieres soon in theaters of our hearts</p>
+
+            <div class="countdown-timer-grid">
+                <div class="time-card">
+                    <span id="timer-days" class="time-number">00</span>
+                    <span class="time-label">Days</span>
+                </div>
+                <div class="time-card">
+                    <span id="timer-hours" class="time-number">00</span>
+                    <span class="time-label">Hours</span>
+                </div>
+                <div class="time-card">
+                    <span id="timer-minutes" class="time-number">00</span>
+                    <span class="time-label">Minutes</span>
+                </div>
+                <div class="time-card">
+                    <span id="timer-seconds" class="time-number">00</span>
+                    <span class="time-label">Seconds</span>
+                </div>
+            </div>
+
+            <div id="countdown-btn-wrap" class="countdown-btn-wrap">
+                <button id="btn-enter-premiere" class="btn-cinema btn-gold" onclick="unlockPremiere()">
+                    <span id="btn-enter-label">🎬 Enter The Premiere</span>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================================================
+         SCENE 0.5: BLOSSOM TOUCH & PIN LOCK
+         ========================================================================== -->
+    <section id="scene-blossom" class="scene">
+        <!-- Floating Cherry Blossom in Top-Right Corner -->
+        <button id="blossom-btn" class="blossom-corner-trigger" aria-label="Touch the blossom" onclick="handleBlossomClick()">
+            <img src="images/blossom-flower.svg" class="blossom-img-flower" alt="Touch the Blossom">
+        </button>
+
+        <!-- Center Prompt -->
+        <h2 id="blossom-prompt" class="blossom-center-prompt">Touch the blossom</h2>
+
+        <!-- Blooming Floral Corner Fill -->
+        <div class="floral-bloom-canvas-wrap">
+            <img id="floral-bloom-img" class="floral-bloom-img" src="images/flowers-bloom.jpg" alt="Blooming Botanical Flowers">
+        </div>
+
+        <!-- Elegant PIN Lock Card -->
+        <div id="pin-lock-card" class="pin-lock-card">
+            <div class="pin-lock-badge">🔒 HEROINE PASS</div>
+            <h3 class="pin-title">Unlock The Premiere</h3>
+            <p id="pin-hint-text" class="pin-hint">Hint: A very special date in November... (DDMM)</p>
+
+            <div class="pin-dots">
+                <span id="pdot-0" class="pin-dot"></span>
+                <span id="pdot-1" class="pin-dot"></span>
+                <span id="pdot-2" class="pin-dot"></span>
+                <span id="pdot-3" class="pin-dot"></span>
+            </div>
+
+            <div class="pin-keypad">
+                <button class="pin-key" onclick="pressPin('1')">1</button>
+                <button class="pin-key" onclick="pressPin('2')">2</button>
+                <button class="pin-key" onclick="pressPin('3')">3</button>
+                <button class="pin-key" onclick="pressPin('4')">4</button>
+                <button class="pin-key" onclick="pressPin('5')">5</button>
+                <button class="pin-key" onclick="pressPin('6')">6</button>
+                <button class="pin-key" onclick="pressPin('7')">7</button>
+                <button class="pin-key" onclick="pressPin('8')">8</button>
+                <button class="pin-key" onclick="pressPin('9')">9</button>
+                <button class="pin-key key-action" onclick="resetPinInput()">C</button>
+                <button class="pin-key" onclick="pressPin('0')">0</button>
+                <button class="pin-key key-action" onclick="backspacePin()">⌫</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Vintage Film Leader 3-2-1 Countdown Overlay -->
+    <div id="film-leader-overlay" class="film-leader-overlay" aria-hidden="true">
+        <div class="film-leader-lens">
+            <div class="film-leader-crosshair-h"></div>
+            <div class="film-leader-crosshair-v"></div>
+            <div class="film-leader-sweep"></div>
+            <div id="film-leader-num" class="film-leader-num">3</div>
+        </div>
+    </div>
+
+    <!-- ==========================================================================
+         SCENE 1: CLAPPERBOARD INTRO & MOVIE POSTER
+         ========================================================================== -->
+    <section id="scene-clapper" class="scene">
+        <div class="glass-box" style="max-width: 480px;">
+            <div class="badge-drama">PROD · SCENE 01 / TAKE 20</div>
+
+            <!-- Authentic Chalk Film Slate Clapperboard -->
+            <div class="clapperboard-wrapper" id="clapperboard-box" onclick="triggerClapper()">
+                <div class="clapperboard" id="clapperboard-el">
+                    <div class="clapper-top"></div>
+                    <div class="clapper-body">
+                        <div class="clapper-row">
+                            <span class="clapper-label">PRODUCTION:</span>
+                            <span class="clapper-chalk-text">SHREYA'S 20TH CHAPTER</span>
+                        </div>
+                        <div class="clapper-row">
+                            <span class="clapper-label">DIRECTOR:</span>
+                            <span id="clapper-director-val" class="clapper-chalk-text">LIFE & COINCIDENCES</span>
+                        </div>
+                        <div class="clapper-row">
+                            <span class="clapper-label">DATE:</span>
+                            <span class="clapper-chalk-text">29 NOV 2026</span>
+                        </div>
+                        <div class="clapper-row">
+                            <span class="clapper-label">CAMERA:</span>
+                            <span class="clapper-chalk-text">A STORY IN 11 SCENES</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Fades in upon clapper snap -->
+            <div id="poster-preview" class="poster-preview">
+                <h2 class="poster-heroine-title">SHREYA</h2>
+                <p class="poster-tagline">The 20th Chapter · A Story Told in 11 Scenes</p>
+                <div class="poster-ost-pill">
+                    <span>🎵 OST: Ja tebia liubliu · Adriano Celentano</span>
+                </div>
+                <div>
+                    <button class="btn-cinema" onclick="goToScene('scene-slider')">
+                        <span>Roll Camera 📽️</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================================================
+         SCENE 2: PROLOGUE SUBTITLES (FULL-BLEED CINEMA STYLE)
+         ========================================================================== -->
+    <section id="scene-slider" class="scene scene-prologue" onclick="handlePrologueTap()">
+        <div class="prologue-cinematic-stage">
+            <div class="prologue-badge-wrap">
+                <span class="badge-drama">ACT I · PROLOGUE</span>
+            </div>
+
+            <!-- Subtitle at lower third -->
+            <div class="prologue-subtitle-wrap">
+                <h2 id="slider-subtitle-text" class="prologue-subtitle-text">It's your special day</h2>
+            </div>
+
+            <!-- Sleek progress line -->
+            <div class="prologue-progress-line" aria-hidden="true">
+                <div id="prologue-progress-fill" class="prologue-progress-fill"></div>
+            </div>
+
+            <div class="prologue-tap-prompt">
+                <span id="prologue-prompt-text">Tap anywhere to continue →</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================================================
+         SCENE 3: STAGE SCENE (SPOTLIGHTS, FAIRY LIGHTS & BALLOONS)
+         ========================================================================== -->
+    <section id="scene-stage" class="scene">
+        <!-- Theatrical Stage Atmospheric Spotlights -->
+        <div class="stage-spotlight stage-spotlight-left" aria-hidden="true"></div>
+        <div class="stage-spotlight stage-spotlight-right" aria-hidden="true"></div>
+        <div class="stage-floor" aria-hidden="true"></div>
+
+        <!-- SVG Curved Fairy Lights Wire -->
+        <svg class="fairy-lights-svg" id="fairy-lights-svg" preserveAspectRatio="none" viewBox="0 0 1000 140"
+            aria-hidden="true">
+            <path id="wire-path" class="wire-path" d="M0,20 Q125,75 250,20 T500,20 T750,20 T1000,20" />
+        </svg>
+        <div id="fairy-bulbs-wrap"></div>
+
+        <div class="glass-box stage-control-box">
+            <div class="badge-drama">ACT II · SETTING THE STAGE</div>
+            <h2 id="stage-headline" class="subtitle-text" style="margin-bottom: 28px;">The Auditorium is Dark...</h2>
+
+            <button id="stage-master-btn" class="btn-cinema btn-gold" onclick="stageProgressFlow()">
+                <span>💡 Turn On The Lights</span>
+            </button>
+        </div>
+    </section>
+
+    <!-- ==========================================================================
+         SCENE 4: RED VELVET CURTAIN REVEAL
+         ========================================================================== -->
+    <section id="scene-curtain" class="scene">
+        <div class="curtain-stage" id="curtain-stage">
+            <div class="curtain-panel curtain-left"></div>
+            <div class="curtain-panel curtain-right"></div>
+        </div>
+    </section>
+
+    <!-- ==========================================================================
+         SCENE 5: THE LETTER (AUTHENTIC SCREENPLAY SCRIPT STYLE)
+         ========================================================================== -->
+    <section id="scene-letter" class="scene" onclick="handleLetterCardTap(event)">
+        <div class="screenplay-wrapper" id="letter-card-container">
+            <!-- Screenplay Page Header -->
+            <div class="screenplay-header">
+                <div class="screenplay-slug">INT. OUR FRIENDSHIP - NIGHT</div>
+                <div id="letter-card-badge" class="screenplay-scene-num">SCENE 5 (TAKE 1 OF 5)</div>
+            </div>
+
+            <!-- Screenplay Character Cue & Aside Thumbnail -->
+            <div class="screenplay-character-bar">
+                <div class="screenplay-character">SHOUVIK</div>
+                <div class="screenplay-polaroid-thumb">
+                    <img src="images/6.webp" onerror="this.onerror=null;this.src='images/6.jpg'" alt="Heroine Shreya" class="screenplay-thumb-img">
+                    <span class="tape-strip"></span>
+                </div>
+            </div>
+
+            <!-- Dialogue Typing Body -->
+            <div id="letter-text-box" class="screenplay-dialogue"></div>
+
+            <div class="screenplay-footer">
+                <div class="letter-dots">
+                    <span class="letter-dot active" id="ldot-0"></span>
+                    <span class="letter-dot" id="ldot-1"></span>
+                    <span class="letter-dot" id="ldot-2"></span>
+                    <span class="letter-dot" id="ldot-3"></span>
+                    <span class="letter-dot" id="ldot-4"></span>
+                </div>
+
+                <button id="letter-next-btn" class="btn-cinema" onclick="event.stopPropagation(); nextLetterCard();">
+                    <span>Next Dialogue →</span>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================================================
+         SCENE 5.5: "OUR STORY" DRAMA TIMELINE
+         ========================================================================== -->
+    <section id="scene-timeline" class="scene">
+        <div class="timeline-header">
+            <div class="badge-drama">STORYLINE · DRAMA ARCS</div>
+            <h2 class="gallery-main-title">Our Story</h2>
+            <p class="gallery-sub">Tap each episode to reveal how the chapters unfolded</p>
+        </div>
+
+        <div class="timeline-episodes-grid" id="timeline-episodes-grid">
+            <!-- Dynamically populated from CONFIG.timeline -->
+        </div>
+
+        <div class="timeline-footer-cta">
+            <button class="btn-cinema btn-gold" onclick="goToScene('scene-gallery')">
+                <span>Proceed to Film Scenes 🎞️</span>
+            </button>
+        </div>
+    </section>
+
+    <!-- ==========================================================================
+         SCENE 6: 11 SCENES GALLERY (35MM SPROCKET FILM REEL)
+         ========================================================================== -->
+    <section id="scene-gallery" class="scene">
+        <div class="gallery-header">
+            <div class="badge-drama">ACT III · CHRONICLES</div>
+            <h2 class="gallery-main-title">11 Scenes of Shreya</h2>
+            <p class="gallery-sub">Swipe through the film reel · Tap any photo for full view</p>
+        </div>
+
+        <!-- Sprocket Hole Film Strip Container -->
+        <div class="sprocket-film-strip-wrap">
+            <div class="sprocket-border sprocket-top"></div>
+            <div class="film-reel-track" id="film-reel-track">
+                <!-- Dynamically populated from CONFIG.scenes -->
+            </div>
+            <div class="sprocket-border sprocket-bottom"></div>
+        </div>
+
+        <div class="gallery-footer-cta">
+            <button class="btn-cinema btn-gold" onclick="proceedAfterGallery()">
+                <span id="gallery-next-label">Open When... 💌</span>
+            </button>
+        </div>
+    </section>
+
+    <!-- Lightbox Modal for Gallery Fullscreen Preview -->
+    <div id="lightbox-modal" class="lightbox-modal" onclick="closeLightbox(event)">
+        <button class="lightbox-close" onclick="closeLightbox(event)" aria-label="Close Lightbox">&times;</button>
+        <div class="lightbox-content" onclick="event.stopPropagation()">
+            <div class="lightbox-img-frame">
+                <img id="lightbox-img" class="lightbox-img" src="" alt="Fullscreen Scene Photo">
+            </div>
+            <h3 id="lightbox-title" class="lightbox-title"></h3>
+            <p id="lightbox-caption" class="lightbox-caption"></p>
+            <div class="lightbox-nav-btns">
+                <button class="lightbox-btn" onclick="prevLightbox()">‹ Prev</button>
+                <button class="lightbox-btn" onclick="nextLightbox()">Next ›</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==========================================================================
+         SCENE 6.5: "OPEN WHEN..." ENVELOPE CARDS
+         ========================================================================== -->
+    <section id="scene-openwhen" class="scene">
+        <div class="openwhen-header">
+            <div class="badge-drama">LETTERS TO KEEP · ALWAYS HERE</div>
+            <h2 class="gallery-main-title">Open When...</h2>
+            <p class="gallery-sub">Tap any envelope to break the seal and read</p>
+        </div>
+
+        <div class="openwhen-cards-container" id="openwhen-cards-container">
+            <!-- Dynamically populated from CONFIG.openWhen -->
+        </div>
+
+        <div class="openwhen-footer-cta">
+            <button class="btn-cinema btn-gold" onclick="goToScene('scene-cake')">
+                <span>Bring Out The Cake 🎂</span>
+            </button>
+        </div>
+    </section>
+
+    <!-- Open When Read Modal -->
+    <div id="openwhen-modal" class="openwhen-modal" onclick="closeOpenWhenModal(event)">
+        <div class="openwhen-modal-card" onclick="event.stopPropagation()">
+            <span class="openwhen-stamp-badge">💌 SPECIAL DISPATCH</span>
+            <h3 id="openwhen-modal-title" class="openwhen-modal-title"></h3>
+            <div class="openwhen-letter-paper">
+                <p id="openwhen-modal-body" class="openwhen-modal-body"></p>
+            </div>
+            <button class="btn-cinema" onclick="closeOpenWhenModal()">
+                <span>Close Letter</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- ==========================================================================
+         SCENE 7: BIRTHDAY CAKE & 3D TABLE MOMENT
+         ========================================================================== -->
+    <section id="scene-cake" class="scene">
+        <div class="glass-box cake-box" style="max-width: 520px;">
+            <div class="badge-drama">CLIMAX · THE 20TH WISH</div>
+            <h2 id="cake-status-text" class="cake-status-text">Make a wish and tap the candles to blow them out! 🎂</h2>
+
+            <!-- 3D Perspective Table, Plate & Golden "20" Topper -->
+            <div class="cake-scene-container">
+                <div class="cake-wrapper">
+                    <div class="cake-topper-20">20</div>
+                    <div class="candles-row" id="candles-row">
+                        <!-- 5 milestone candles -->
+                        <div class="candle-unit" onclick="blowCandle(this)">
+                            <div class="flame"></div>
+                        </div>
+                        <div class="candle-unit" onclick="blowCandle(this)">
+                            <div class="flame"></div>
+                        </div>
+                        <div class="candle-unit" onclick="blowCandle(this)">
+                            <div class="flame"></div>
+                        </div>
+                        <div class="candle-unit" onclick="blowCandle(this)">
+                            <div class="flame"></div>
+                        </div>
+                        <div class="candle-unit" onclick="blowCandle(this)">
+                            <div class="flame"></div>
+                        </div>
+                    </div>
+                    <div class="cake-layer cake-top"></div>
+                    <div class="cake-layer cake-middle"></div>
+                    <div class="cake-layer cake-bottom"></div>
+                    <div class="cake-plate"></div>
+                </div>
+                <div class="cake-table-surface"></div>
+            </div>
+
+            <div style="display: flex; justify-content: center; gap: 12px; flex-wrap: wrap;">
+                <button class="btn-cinema" onclick="blowAllCandles()">
+                    <span>💨 Blow All Candles</span>
+                </button>
+                <button id="cake-continue-btn" class="btn-cinema btn-gold" style="display: none;"
+                    onclick="proceedAfterCake()">
+                    <span>Continue Journey →</span>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================================================
+         SCENE 9: VOICE NOTE (OPTIONAL)
+         ========================================================================== -->
+    <section id="scene-voicenote" class="scene">
+        <div class="voice-note-card">
+            <div class="badge-drama">SPECIAL FEATURE · AUDIO NOTE</div>
+            <h2 class="subtitle-text" style="font-size: 1.5rem; margin-bottom: 8px;">A Little Something From Me</h2>
+            <p style="color: rgba(255,255,255,0.7); font-size: 0.85rem; margin-bottom: 20px;">
+                Hit play to listen to a heartfelt audio note
+            </p>
+
+            <audio id="voice-note-audio" preload="metadata">
+                <source src="song/voice-note.mp3" type="audio/mpeg">
+            </audio>
+
+            <div class="voice-player-ctrls">
+                <button id="voice-play-btn" class="voice-play-btn" onclick="toggleVoiceNote()">▶</button>
+                <div class="voice-progress-wrap" onclick="seekVoiceNote(event)">
+                    <div id="voice-progress-bar" class="voice-progress-bar"></div>
+                </div>
+                <span id="voice-time-display" style="font-size: 0.75rem; color: var(--gold-light);">0:00</span>
+            </div>
+
+            <div style="margin-top: 36px;">
+                <button class="btn-cinema" onclick="goToScene('scene-credits')">
+                    <span>Roll End Credits 🎬</span>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================================================
+         SCENE 10: CINEMATIC CREDITS ROLL (PLAYS ONCE & ENDS ON STATIC FINAL CARD)
+         ========================================================================== -->
+    <section id="scene-credits" class="scene">
+        <div class="credits-viewport-wrap">
+            <div class="credits-roll-box" id="credits-roll-box">
+                <div class="badge-drama" style="margin-bottom: 24px;">END CREDITS</div>
+
+                <div class="credit-role">Starring as The Heroine</div>
+                <div class="credit-name">Shreya (Shreyashree)</div>
+
+                <div class="credit-role">Best Supporting Friend</div>
+                <div class="credit-name">Shouvik</div>
+
+                <div class="credit-role">Directed By</div>
+                <div class="credit-name" id="credits-director-val">Life & Coincidences</div>
+
+                <div class="credit-role">Written In</div>
+                <div class="credit-name">Trust, Fights & Pure Laughter</div>
+
+                <div class="credit-role">Official Soundtrack (OST)</div>
+                <div class="credit-name">Ja tebia liubliu · Adriano Celentano</div>
+
+                <div class="credit-role">Special Thanks</div>
+                <div class="credit-name">For always coming right back</div>
+
+                <div class="credit-role">Season 20 Status</div>
+                <div class="credit-name">Only The Beginning ✨</div>
+
+                <div class="credits-secret-hint">
+                    psst... the heart at the bottom has a secret (tap 3 times)
+                </div>
+            </div>
+        </div>
+
+        <!-- Static Final Climax Card (Revealed at the end of credits) -->
+        <div id="credits-final-card" class="credits-final-card">
+            <div class="final-photo-frame">
+                <img id="credits-final-img" class="credits-final-img" src="images/11.webp" onerror="this.onerror=null;this.src='images/11.jpg'" alt="Heroine Shreya">
+            </div>
+            <h2 class="final-card-title">Happy 20th Birthday, Shreya</h2>
+            <p id="credits-final-line" class="final-card-line">Thank you for being the most magical heroine in my life story.</p>
+
+            <div class="final-cta-buttons">
+                <a id="final-treat-btn" class="btn-cinema btn-gold treat-btn" href="#" target="_blank" rel="noopener">
+                    <span>Treat? Choose a day 🥂</span>
+                </a>
+                <button class="btn-cinema btn-replay" onclick="replayExperience()">
+                    <span>🔄 Replay The Magic</span>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================================================
+         EASTER EGG MODAL & GLOBAL FOOTER
+         ========================================================================== -->
+    <footer class="global-footer" aria-label="Footer">
+        <span id="footer-heart-btn" class="easter-egg-heart" onclick="handleHeartTap()" title="A hidden secret waits here...">❤️</span>
+    </footer>
+
+    <div id="easter-modal" class="easter-modal" onclick="closeEasterEgg(event)">
+        <div class="easter-card" onclick="event.stopPropagation()">
+            <div class="badge-drama">SECRET DIRECTOR'S CUT 🎞️</div>
+            <h3 style="font-family: var(--font-serif); font-size: 1.4rem; color: var(--gold-light); margin-bottom: 14px;">
+                You Found The Hidden Scene!</h3>
+            <p id="easter-secret-text"
+                style="color: rgba(255,255,255,0.9); font-size: 1rem; line-height: 1.6; margin-bottom: 24px; font-style: italic;">
+            </p>
+            <button class="btn-cinema" onclick="closeEasterEgg()">
+                <span>Close Secret Cut</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- ==========================================================================
+         CINEMATIC OST STREAMING DOCK (YOUTUBE API EMBED)
+         ========================================================================== -->
+    <div id="cinematic-ost-dock" class="cinematic-ost-dock" aria-label="Official Soundtrack Player">
+        <div class="ost-dock-header" onclick="toggleOstDock()">
+            <div class="ost-dock-info">
+                <span class="ost-dock-icon">💿</span>
+                <div class="ost-dock-text">
+                    <span class="ost-dock-title">Ja tebia liubliu</span>
+                    <span class="ost-dock-artist">Adriano Celentano</span>
+                </div>
+            </div>
+            <button id="ost-dock-toggle-btn" class="ost-dock-btn" aria-label="Toggle Video Player" onclick="event.stopPropagation(); toggleOstDock();">📺</button>
+        </div>
+        <div id="ost-dock-video-wrap" class="ost-dock-video-wrap collapsed">
+            <div id="yt-player-iframe"></div>
+        </div>
+    </div>
+
+    <!-- YouTube IFrame Player API -->
+    <script src="https://www.youtube.com/iframe_api"></script>
+    <!-- Core Script -->
+    <script src="script.js"></script>
+</body>
+
+</html>
