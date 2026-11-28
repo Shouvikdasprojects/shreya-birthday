@@ -467,6 +467,9 @@ function goToScene(sceneId) {
     } else {
         document.body.classList.remove("theme-blossom");
         document.body.classList.remove("theme-editorial");
+        if (sceneId !== "scene-countdown") {
+            document.body.classList.add("letterbox-active");
+        }
     }
 
     const isIntro = (sceneId === "scene-countdown" || sceneId === "scene-bubu-invite" || sceneId === "scene-blossom");
@@ -1466,6 +1469,9 @@ function closeLightbox(e) {
     if (e) e.stopPropagation();
     const box = document.getElementById("gallery-lightbox");
     if (box) box.classList.remove("active");
+    if (state.currentScene === "scene-gallery") {
+        startButterflies();
+    }
 }
 
 function lightboxNav(dir, e) {
