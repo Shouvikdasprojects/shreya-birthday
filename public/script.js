@@ -118,6 +118,7 @@ const CONFIG = {
 const state = {
     currentScene: "scene-countdown",
     audioPlaying: false,
+    wantMusic: false,
     clapperStarted: false,
     ytIntroSeeked: false,
     prologueIndex: 0,
@@ -182,6 +183,9 @@ window.onYouTubeIframeAPIReady = function() {
                 onReady: () => {
                     ytPlayerReady = true;
                     console.log('🎬 YouTube OST Stream Ready:', CONFIG.song.title);
+                    if (state.wantMusic && !state.audioPlaying) {
+                        ensureMusicPlaying();
+                    }
                 },
                 onStateChange: (event) => {
                     const toggleBtn = document.getElementById("audio-toggle-btn");
@@ -375,8 +379,10 @@ function toggleAudio() {
     if (ytPlayer && ytPlayerReady && typeof ytPlayer.getPlayerState === "function") {
         const stateCode = ytPlayer.getPlayerState();
         if (stateCode === YT.PlayerState.PLAYING) {
+            state.wantMusic = false;
             ytPlayer.pauseVideo();
         } else {
+            state.wantMusic = true;
             if (!state.ytIntroSeeked && (CONFIG.song.introStart || 0) > 0 && typeof ytPlayer.seekTo === "function") {
                 ytPlayer.seekTo(CONFIG.song.introStart, true);
                 state.ytIntroSeeked = true;
@@ -387,7 +393,14 @@ function toggleAudio() {
     }
 
     if (!CONFIG.localSongEnabled || !audio) {
-        showMusicRetryChip();
+        state.wantMusic = true;
+        if (label) label.innerText = "Loading...";
+        setTimeout(() => {
+            if (state.wantMusic && !state.audioPlaying && !ytPlayerReady) {
+                if (label) label.innerText = "Music Off";
+                showMusicRetryChip();
+            }
+        }, 5000);
         return;
     }
     if (!audio.src) audio.src = CONFIG.songPath;
@@ -858,6 +871,7 @@ function startMovieExperience() {
     playClapperSound();
 
     // Start the Adriano Celentano soundtrack cleanly on user tap
+    state.wantMusic = true;
     if (!state.audioPlaying) toggleAudio();
 
     addTimeout(() => {
@@ -1115,7 +1129,7 @@ function initGallery() {
                     <span>TAKE ${String(realIdx + 1).padStart(2, "0")}/${CONFIG.scenes.length}</span>
                 </div>
                 <div class="hfilm-img-wrap">
-                    <img src="${s.img}" onerror="this.onerror=null;this.src='${s.fallbackImg}'" alt="${s.title}" loading="lazy" style="object-position: ${s.focus};">
+                    <img src="${s.img}" onerror="this.onerror=null;this.src='${s.fallbackImg}'" alt="${s.title}" style="object-position: ${s.focus};">
                     <div class="hfilm-vignette"></div>
                 </div>
                 <div class="hfilm-meta">
@@ -1176,8 +1190,11 @@ function openLightbox(idx) {
     if (!scene || !box) return;
 
     if (img) {
+        img.onerror = () => {
+            img.onerror = null;
+            img.src = scene.fallbackImg;
+        };
         img.src = scene.img;
-        img.onerror = () => { img.src = scene.fallbackImg; };
         img.classList.remove("kenburns-active");
         void img.offsetWidth;
         img.classList.add("kenburns-active");
@@ -1412,8 +1429,11 @@ function startCreditsRoll() {
 
     const finalImg = document.getElementById("credits-final-img");
     if (finalImg) {
+        finalImg.onerror = () => {
+            finalImg.onerror = null;
+            finalImg.src = CONFIG.finalPhotoFallback;
+        };
         finalImg.src = CONFIG.finalPhoto;
-        finalImg.onerror = () => { finalImg.src = CONFIG.finalPhotoFallback; };
     }
 
     addTimeout(() => revealFinalCardNow(), 28000);
@@ -1593,6 +1613,9 @@ window.addEventListener("DOMContentLoaded", () => {
     const now = Date.now();
 
     if (sceneParam && document.getElementById(`scene-${sceneParam}`)) {
+        if (sceneParam !== "countdown" && sceneParam !== "blossom") {
+            document.body.classList.add("letterbox-active");
+        }
         goToScene(`scene-${sceneParam}`);
     } else if (isPreview) {
         goToScene("scene-blossom");
