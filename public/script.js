@@ -55,7 +55,7 @@ const CONFIG = {
         { episode: 5, title: "Season 20 Premiere", date: "Episode 05", text: "Stepping into milestone 20 with grace, dreams, and a best friend cheering for you forever." }
     ],
 
-    // 16 Drama Takes (11 original + 5 new photos from prity folder)
+    // 17 Drama Takes (11 original + 6 photos from prity folder)
     scenes: [
         { num: 1, title: "Scene 01", tag: "Take 01", caption: "", focus: "center 20%", img: "images/1.webp", fallbackImg: "images/1.jpg" },
         { num: 2, title: "Scene 02", tag: "Take 02", caption: "", focus: "center 20%", img: "images/2.webp", fallbackImg: "images/2.jpg" },
@@ -72,7 +72,8 @@ const CONFIG = {
         { num: 13, title: "Scene 13", tag: "Take 13", caption: "", focus: "center 20%", img: "images/13.webp", fallbackImg: "images/13.jpg" },
         { num: 14, title: "Scene 14", tag: "Take 14", caption: "", focus: "center 20%", img: "images/14.webp", fallbackImg: "images/14.jpg" },
         { num: 15, title: "Scene 15", tag: "Take 15", caption: "", focus: "center 20%", img: "images/15.webp", fallbackImg: "images/15.png" },
-        { num: 16, title: "Scene 16", tag: "Season Finale", caption: "", focus: "center 20%", img: "images/16.webp", fallbackImg: "images/16.jpg" }
+        { num: 16, title: "Scene 16", tag: "Take 16", caption: "", focus: "center 20%", img: "images/16.webp", fallbackImg: "images/16.jpg" },
+        { num: 17, title: "Scene 17", tag: "Season Finale", caption: "", focus: "center 20%", img: "images/17.webp", fallbackImg: "images/17.jpg" }
     ],
 
     // "Open when..." Envelope Letters
@@ -94,12 +95,23 @@ const CONFIG = {
             id: "miss",
             title: "Open when you miss me",
             prompt: "Whenever the quiet hours feel a little too silent 🌙",
-            message: "Hey,\n\nDistance or busy schedules can never change what we share. Even in silence, you have a permanent place in my heart and thoughts. Look through these 16 takes, remember all our funny banter and midnight talks, and know that someone out here is always wishing you joy.\n\nPick up your phone and call me. I'm always here."
+            message: "Hey,\n\nDistance or busy schedules can never change what we share. Even in silence, you have a permanent place in my heart and thoughts. Look through these 17 takes, remember all our funny banter and midnight talks, and know that someone out here is always wishing you joy.\n\nPick up your phone and call me. I'm always here."
         }
     ],
 
     voiceNoteEnabled: false,
     voiceNotePath: "song/voice-note.mp3",
+
+    // Exact 19 -> 20 Milestone Tribute Note (from user's screenshot)
+    twentyTributeLines: [
+        "🤍",
+        "Happiest birthday to my number one, my human diary, my bestest friend 🤍 there's just so much to say and express that I don't know how to pen it down here. Thank you for being this person that you are, i feel grateful to have crossed paths with you, and grateful to have known you 🤍 you know me the best, you know my deepest secrets and you make sure to keep them safe with you, you know when I need somebody to cheer me up & you do, you know how to make me smile on my darkest days. What do i even call a person like that?",
+        "You make my life happier, just by being in it.",
+        "Thank you for accepting me with all my flaws, and for making me feel good about myself when I feel like shit. I dont know how to do life without you ❤️",
+        "Here's to all these years, all the smiles, all the tears , what a roller coaster ride it has been!",
+        "The only thing that remained the same at the end was this bond that we share. We had our share of ups & downs, well a lot of them ; but we never gave up on each other 🤍 and I know how much I value this friendship, how much I appreciate you for everything that you have done for me!!",
+        "And not to forget, how proud you make everyone around you!!"
+    ],
 
     // Final Climax Card & Direct Indian WhatsApp Invitation
     finalPhoto: "images/16.webp",
@@ -183,8 +195,9 @@ window.onYouTubeIframeAPIReady = function() {
                 onReady: () => {
                     ytPlayerReady = true;
                     console.log('🎬 YouTube OST Stream Ready:', CONFIG.song.title);
-                    if (state.wantMusic && !state.audioPlaying) {
-                        ensureMusicPlaying();
+                    if (state.currentScene !== "scene-countdown" && !state.audioPlaying) {
+                        state.wantMusic = true;
+                        ensureMusicPlaying(65);
                     }
                 },
                 onStateChange: (event) => {
@@ -441,15 +454,22 @@ function goToScene(sceneId) {
 
     window.scrollTo({ top: 0, behavior: "smooth" });
 
-    if (sceneId === "scene-blossom") {
+    if (sceneId === "scene-blossom" || sceneId === "scene-bubu-invite") {
         document.body.classList.add("theme-blossom");
+        document.body.classList.remove("theme-editorial");
         document.body.classList.remove("letterbox-active");
-        initSakuraPetals();
+        if (sceneId === "scene-blossom") initSakuraPetals();
+        if (sceneId === "scene-bubu-invite") ensureMusicPlaying(65);
+    } else if (sceneId === "scene-photo-loop" || sceneId === "scene-gallery") {
+        document.body.classList.remove("theme-blossom");
+        document.body.classList.add("theme-editorial");
+        document.body.classList.remove("letterbox-active");
     } else {
         document.body.classList.remove("theme-blossom");
+        document.body.classList.remove("theme-editorial");
     }
 
-    const isIntro = (sceneId === "scene-countdown" || sceneId === "scene-blossom");
+    const isIntro = (sceneId === "scene-countdown" || sceneId === "scene-bubu-invite" || sceneId === "scene-blossom");
     const footer = document.querySelector(".global-footer");
     const topBar = document.querySelector(".top-controls-bar");
     const ostDock = document.getElementById("cinematic-ost-dock");
@@ -464,12 +484,19 @@ function goToScene(sceneId) {
         renderLetterCard(state.letterIndex);
     } else if (sceneId === "scene-timeline") {
         initTimeline();
+    } else if (sceneId === "scene-photo-loop") {
+        initPhotoLoopRibbon();
     } else if (sceneId === "scene-gallery") {
         initGallery();
     } else if (sceneId === "scene-openwhen") {
         initOpenWhen();
+    } else if (sceneId === "scene-twenty-tribute") {
+        startTwentyTributeScene();
     } else if (sceneId === "scene-cake") {
         ensureMusicPlaying(CONFIG.song.cakeVolume || 85);
+    } else if (sceneId === "scene-finale-mosaic") {
+        ensureMusicPlaying(CONFIG.song.creditsVolume || 95);
+        initFinaleMosaic();
     } else if (sceneId === "scene-credits") {
         ensureMusicPlaying(CONFIG.song.creditsVolume || 95);
         const lyricLabel = document.getElementById("ost-dock-lyric-status");
@@ -538,7 +565,34 @@ function updateCountdownDigit(elId, newVal) {
 }
 
 function unlockPremiere() {
+    goToScene("scene-bubu-invite");
+}
+
+/* ==========================================================================
+   SCENE 0.25: CUTE BUBU & DUDU INVITE (YES / NO -> WHY DID U CLICK NO)
+   ========================================================================== */
+function handleBubuYes() {
+    ensureMusicPlaying(65);
+    playChimeSound(true);
     goToScene("scene-blossom");
+}
+
+function handleBubuNo() {
+    ensureMusicPlaying(65);
+    playChimeSound(false);
+    const askView = document.getElementById("bubu-ask-view");
+    const noView = document.getElementById("bubu-no-view");
+    if (askView) askView.classList.remove("active");
+    if (noView) noView.classList.add("active");
+}
+
+function handleBubuTryAgain() {
+    ensureMusicPlaying(65);
+    playChimeSound(true);
+    const askView = document.getElementById("bubu-ask-view");
+    const noView = document.getElementById("bubu-no-view");
+    if (noView) noView.classList.remove("active");
+    if (askView) askView.classList.add("active");
 }
 
 /* ==========================================================================
@@ -870,9 +924,9 @@ function startMovieExperience() {
     if (stick) stick.classList.add("snapped");
     playClapperSound();
 
-    // Start the Adriano Celentano soundtrack cleanly on user tap
+    // Keep the Adriano Celentano soundtrack playing continuously
     state.wantMusic = true;
-    if (!state.audioPlaying) toggleAudio();
+    ensureMusicPlaying(65);
 
     addTimeout(() => {
         goToScene("scene-slider");
@@ -1067,7 +1121,7 @@ function nextLetterCard() {
     if (state.letterIndex < CONFIG.letterCards.length - 1) {
         renderLetterCard(state.letterIndex + 1);
     } else {
-        goToScene(CONFIG.timelineEnabled ? "scene-timeline" : "scene-gallery");
+        goToScene(CONFIG.timelineEnabled ? "scene-timeline" : "scene-photo-loop");
     }
 }
 
@@ -1105,76 +1159,278 @@ function initTimeline() {
 }
 
 /* ==========================================================================
-   SCENE 6: THE HEROINE IN 16 TAKES (FULL-SCREEN SIDE-BY-SIDE AUTO-ROLLING FILM)
+   SCENE 5.8: EDITORIAL PHOTO LOOP-DE-LOOP RIBBON ANIMATION
    ========================================================================== */
-function initGallery() {
-    const track = document.getElementById("gallery-marquee-track");
-    const marquee = document.getElementById("horizontal-film-marquee");
-    if (!track) return;
+let photoLoopAnimId = null;
 
-    if (marquee) marquee.classList.remove("paused");
+function initPhotoLoopRibbon() {
+    const stage = document.getElementById("photo-loop-stage");
+    if (!stage) return;
 
-    if (track.children.length === 0) {
-        // Duplicate the 16 scenes twice for seamless infinite horizontal film rolling
-        const doubled = [...CONFIG.scenes, ...CONFIG.scenes];
-        doubled.forEach((s, i) => {
-            const realIdx = i % CONFIG.scenes.length;
-            const frame = document.createElement("div");
-            frame.className = "hfilm-frame";
-            frame.setAttribute("role", "button");
-            frame.setAttribute("tabindex", "0");
-            frame.innerHTML = `
-                <div class="hfilm-code">
-                    <span>35MM · KODAK</span>
-                    <span>TAKE ${String(realIdx + 1).padStart(2, "0")}/${CONFIG.scenes.length}</span>
-                </div>
-                <div class="hfilm-img-wrap">
-                    <img src="${s.img}" onerror="this.onerror=null;this.src='${s.fallbackImg}'" alt="${s.title}" style="object-position: ${s.focus};">
-                    <div class="hfilm-vignette"></div>
-                </div>
-                <div class="hfilm-meta">
-                    <span class="gallery-scene-tag">${s.tag}</span>
-                    <h3 class="hfilm-title">${s.title}</h3>
-                </div>
-            `;
-            frame.addEventListener("click", () => openLightbox(realIdx));
-            frame.addEventListener("keydown", (e) => {
-                if (e.key === "Enter" || e.key === " ") {
-                    e.preventDefault();
-                    openLightbox(realIdx);
-                }
+    if (photoLoopAnimId) {
+        cancelAnimationFrame(photoLoopAnimId);
+        photoLoopAnimId = null;
+    }
+
+    if (stage.children.length === 0) {
+        CONFIG.scenes.forEach((s, idx) => {
+            const tile = document.createElement("div");
+            tile.className = "loop-photo-tile";
+            tile.setAttribute("role", "button");
+            tile.setAttribute("tabindex", "0");
+            tile.innerHTML = `<img src="${s.img}" onerror="this.onerror=null;this.src='${s.fallbackImg}'" alt="${s.title}">`;
+            tile.addEventListener("click", () => {
+                goToScene("scene-gallery");
+                addTimeout(() => openLightbox(idx), 250);
             });
-            track.appendChild(frame);
+            stage.appendChild(tile);
         });
     }
+
+    const tiles = Array.from(stage.querySelectorAll(".loop-photo-tile"));
+    const total = tiles.length;
+    let phaseOffset = 0;
+
+    // Parametric loop-de-loop curve matching the editorial screenshot:
+    // Enters bottom-left -> rises into an overhead loop -> sweeps out right
+    function evalLoopCurve(u, w, h) {
+        // u in [0, 1]
+        const isWide = window.innerWidth >= 820;
+        const startX = isWide ? w * 0.14 : -w * 0.04;
+        const endX = w * 1.04;
+        const loopCenterX = isWide ? w * 0.56 : w * 0.52;
+        const loopRadiusX = isWide ? w * 0.11 : w * 0.22;
+        const loopRadiusY = h * 0.34;
+        const baseY = h * 0.78;
+
+        // Smooth loop pulse centered at u = 0.48
+        const d = (u - 0.48) / 0.16;
+        const env = Math.exp(-d * d);
+        const angle = (u - 0.48) * Math.PI * 6.5;
+
+        const x = startX + (endX - startX) * u + Math.sin(angle) * loopRadiusX * env;
+        const y = baseY - Math.sin(u * Math.PI) * (h * 0.08) - (1 + Math.cos(angle)) * 0.5 * loopRadiusY * env;
+        return { x, y };
+    }
+
+    let lastTime = performance.now();
+    function animateRibbon(now) {
+        if (state.currentScene !== "scene-photo-loop") {
+            photoLoopAnimId = null;
+            return;
+        }
+        const dt = Math.min(0.05, (now - lastTime) / 1000);
+        lastTime = now;
+
+        // Smooth continuous glide along the loop-de-loop ribbon
+        phaseOffset = (phaseOffset + dt * 0.045) % 1;
+
+        const rect = stage.getBoundingClientRect();
+        const w = rect.width || window.innerWidth;
+        const h = rect.height || 360;
+        const tileSize = tiles[0] ? tiles[0].offsetWidth : 70;
+
+        tiles.forEach((tile, i) => {
+            const u = (i / total + phaseOffset) % 1;
+            const p0 = evalLoopCurve(u, w, h);
+            const p1 = evalLoopCurve(Math.min(1, u + 0.01), w, h);
+            const deg = Math.atan2(p1.y - p0.y, p1.x - p0.x) * (180 / Math.PI);
+
+            // Fade smoothly at the far left & right edges
+            const edgeFade = u < 0.06 ? u / 0.06 : (u > 0.94 ? (1 - u) / 0.06 : 1);
+            tile.style.opacity = String(Math.max(0, Math.min(1, edgeFade)));
+            tile.style.zIndex = String(Math.round(u * 20));
+            tile.style.transform = `translate3d(${p0.x - tileSize / 2}px, ${p0.y - tileSize / 2}px, 0) rotate(${deg.toFixed(1)}deg)`;
+        });
+
+        photoLoopAnimId = requestAnimationFrame(animateRibbon);
+    }
+
+    photoLoopAnimId = requestAnimationFrame(animateRibbon);
 }
 
-function toggleGalleryAutoplay(event) {
-    if (event) event.stopPropagation();
-    const marquee = document.getElementById("horizontal-film-marquee");
-    const btn = document.getElementById("gallery-autoplay-btn");
-    if (!marquee) return;
+/* ==========================================================================
+   SCENE 6: THE HEROINE IN 17 TAKES (DRAGGABLE POLAROID BOARD & BUTTERFLIES)
+   ========================================================================== */
+let butterflyAnimId = null;
+let polaroidTopZ = 30;
 
-    const isPaused = marquee.classList.toggle("paused");
-    if (btn) {
-        btn.classList.toggle("playing", !isPaused);
-        btn.innerHTML = isPaused ? "<span>▶ Roll Film</span>" : "<span>❚❚ Pause Film</span>";
+function initGallery() {
+    const board = document.getElementById("polaroid-board");
+    if (!board) return;
+
+    if (board.children.length === 0) {
+        CONFIG.scenes.forEach((s, idx) => {
+            const card = document.createElement("div");
+            card.className = "polaroid-drag-card";
+            card.setAttribute("role", "button");
+            card.setAttribute("tabindex", "0");
+            card.innerHTML = `
+                <span class="polaroid-heart-pin" aria-hidden="true">🩷</span>
+                <div class="polaroid-drag-img-wrap">
+                    <img src="${s.img}" onerror="this.onerror=null;this.src='${s.fallbackImg}'" alt="${s.title}" loading="lazy" style="object-position: ${s.focus};">
+                </div>
+                <div class="polaroid-drag-label">${s.title} ✨</div>
+            `;
+            enablePolaroidDrag(card, idx);
+            board.appendChild(card);
+        });
+        scatterPolaroids();
     }
+
+    startButterflies();
+}
+
+function scatterPolaroids() {
+    const board = document.getElementById("polaroid-board");
+    if (!board) return;
+    const cards = Array.from(board.querySelectorAll(".polaroid-drag-card"));
+    const bw = board.clientWidth || window.innerWidth;
+    const bh = board.clientHeight || 480;
+    const cardW = cards[0] ? cards[0].offsetWidth || 150 : 150;
+    const cardH = cards[0] ? cards[0].offsetHeight || 185 : 185;
+
+    const maxX = Math.max(10, bw - cardW - 12);
+    const maxY = Math.max(10, bh - cardH - 12);
+
+    cards.forEach((card, i) => {
+        const col = i % 5;
+        const row = Math.floor(i / 5);
+        const baseX = (col / 4.2) * maxX + (Math.random() - 0.5) * 50;
+        const baseY = (row / 3) * maxY + (Math.random() - 0.5) * 40;
+        const x = Math.max(6, Math.min(maxX, baseX));
+        const y = Math.max(6, Math.min(maxY, baseY));
+        const rot = (Math.random() - 0.5) * 22;
+
+        card.style.left = `${x}px`;
+        card.style.top = `${y}px`;
+        card.style.transform = `rotate(${rot.toFixed(1)}deg)`;
+        card.style.zIndex = String(10 + i);
+    });
+    polaroidTopZ = 30;
+}
+
+function enablePolaroidDrag(card, sceneIdx) {
+    let startX = 0, startY = 0, origLeft = 0, origTop = 0, isDragging = false, moved = false;
+
+    card.addEventListener("pointerdown", (e) => {
+        e.preventDefault();
+        isDragging = true;
+        moved = false;
+        polaroidTopZ++;
+        card.style.zIndex = String(polaroidTopZ);
+        card.classList.add("dragging");
+
+        startX = e.clientX;
+        startY = e.clientY;
+        origLeft = parseFloat(card.style.left) || 0;
+        origTop = parseFloat(card.style.top) || 0;
+        card.setPointerCapture(e.pointerId);
+    });
+
+    card.addEventListener("pointermove", (e) => {
+        if (!isDragging) return;
+        const dx = e.clientX - startX;
+        const dy = e.clientY - startY;
+        if (Math.hypot(dx, dy) > 6) moved = true;
+        card.style.left = `${origLeft + dx}px`;
+        card.style.top = `${origTop + dy}px`;
+    });
+
+    const endDrag = (e) => {
+        if (!isDragging) return;
+        isDragging = false;
+        card.classList.remove("dragging");
+        try { card.releasePointerCapture(e.pointerId); } catch (err) {}
+        if (!moved) openLightbox(sceneIdx);
+    };
+
+    card.addEventListener("pointerup", endDrag);
+    card.addEventListener("pointercancel", endDrag);
+    card.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            openLightbox(sceneIdx);
+        }
+    });
+}
+
+function startButterflies() {
+    const layer = document.getElementById("butterfly-layer");
+    if (!layer) return;
+
+    if (butterflyAnimId) {
+        cancelAnimationFrame(butterflyAnimId);
+        butterflyAnimId = null;
+    }
+
+    const colors = [
+        "rgba(244, 162, 184, 0.92)",
+        "rgba(162, 210, 255, 0.92)",
+        "rgba(205, 180, 219, 0.92)",
+        "rgba(255, 200, 221, 0.92)"
+    ];
+
+    if (layer.children.length === 0) {
+        for (let i = 0; i < 8; i++) {
+            const bf = document.createElement("div");
+            bf.className = "butterfly";
+            const col = colors[i % colors.length];
+            bf.innerHTML = `
+                <div class="bf-wing left" style="background: ${col};"></div>
+                <div class="bf-body"></div>
+                <div class="bf-wing right" style="background: ${col};"></div>
+            `;
+            layer.appendChild(bf);
+        }
+    }
+
+    const bfs = Array.from(layer.querySelectorAll(".butterfly")).map((el, i) => ({
+        el,
+        x: Math.random() * window.innerWidth,
+        y: Math.random() * (window.innerHeight * 0.75) + 40,
+        vx: (Math.random() > 0.5 ? 1 : -1) * (0.6 + Math.random() * 0.8),
+        vy: (Math.random() - 0.5) * 0.6,
+        phase: i * 1.3
+    }));
+
+    function fly(now) {
+        if (state.currentScene !== "scene-gallery") {
+            butterflyAnimId = null;
+            return;
+        }
+        const w = window.innerWidth;
+        const h = layer.clientHeight || window.innerHeight;
+
+        bfs.forEach(b => {
+            b.x += b.vx + Math.sin(now * 0.002 + b.phase) * 0.45;
+            b.y += b.vy + Math.cos(now * 0.0025 + b.phase) * 0.55;
+
+            if (b.x < -40) b.x = w + 30;
+            if (b.x > w + 40) b.x = -30;
+            if (b.y < 30) b.vy = Math.abs(b.vy) + 0.2;
+            if (b.y > h - 60) b.vy = -Math.abs(b.vy) - 0.2;
+
+            const angle = Math.atan2(b.vy, b.vx) * (180 / Math.PI) + 90;
+            b.el.style.transform = `translate3d(${b.x.toFixed(1)}px, ${b.y.toFixed(1)}px, 0) rotate(${(angle * 0.25).toFixed(1)}deg)`;
+        });
+
+        butterflyAnimId = requestAnimationFrame(fly);
+    }
+
+    butterflyAnimId = requestAnimationFrame(fly);
 }
 
 function stopGalleryAutoplay() {
-    const marquee = document.getElementById("horizontal-film-marquee");
-    const btn = document.getElementById("gallery-autoplay-btn");
-    if (marquee) marquee.classList.add("paused");
-    if (btn) {
-        btn.classList.remove("playing");
-        btn.innerHTML = "<span>▶ Roll Film</span>";
+    if (butterflyAnimId) {
+        cancelAnimationFrame(butterflyAnimId);
+        butterflyAnimId = null;
     }
 }
 
 function proceedAfterGallery() {
     stopGalleryAutoplay();
-    goToScene(CONFIG.openWhenEnabled ? "scene-openwhen" : "scene-cake");
+    goToScene(CONFIG.openWhenEnabled ? "scene-openwhen" : "scene-twenty-tribute");
 }
 
 function openLightbox(idx) {
@@ -1279,6 +1535,57 @@ function closeOpenWhenModal(e) {
 }
 
 /* ==========================================================================
+   SCENE 6.8: 19 -> 20 MILESTONE TRANSITION & TRIBUTE NOTE
+   ========================================================================== */
+function startTwentyTributeScene() {
+    const milestone = document.getElementById("milestone-19-20");
+    const caption = document.getElementById("milestone-caption");
+    const card = document.getElementById("twenty-tribute-card");
+    const linesWrap = document.getElementById("twenty-tribute-lines");
+    const ctaWrap = document.getElementById("tribute-cta-wrap");
+
+    if (milestone) milestone.classList.remove("flipped");
+    if (caption) caption.innerText = "Closing Chapter 19...";
+    if (card) card.classList.remove("visible");
+    if (ctaWrap) ctaWrap.classList.remove("shown");
+
+    if (linesWrap) {
+        linesWrap.innerHTML = "";
+        CONFIG.twentyTributeLines.forEach(text => {
+            const p = document.createElement("p");
+            p.className = "tribute-line";
+            p.innerText = text;
+            linesWrap.appendChild(p);
+        });
+    }
+
+    // Step 1: Flip 19 -> 20 with golden chime
+    addTimeout(() => {
+        if (milestone) milestone.classList.add("flipped");
+        if (caption) caption.innerText = "Welcome to Chapter 20 ✨";
+        playChimeSound(true);
+    }, 850);
+
+    // Step 2: Reveal the heartfelt tribute card & animate lines one by one
+    addTimeout(() => {
+        if (card) card.classList.add("visible");
+        const lineEls = document.querySelectorAll("#twenty-tribute-lines .tribute-line");
+        lineEls.forEach((el, idx) => {
+            addTimeout(() => el.classList.add("shown"), 350 + idx * 650);
+        });
+        addTimeout(() => {
+            if (ctaWrap) ctaWrap.classList.add("shown");
+        }, 350 + lineEls.length * 650);
+    }, 2200);
+}
+
+function revealAllTributeLines() {
+    document.querySelectorAll("#twenty-tribute-lines .tribute-line").forEach(el => el.classList.add("shown"));
+    const ctaWrap = document.getElementById("tribute-cta-wrap");
+    if (ctaWrap) ctaWrap.classList.add("shown");
+}
+
+/* ==========================================================================
    SCENE 7: BIRTHDAY CAKE & CONFETTI CLIMAX
    ========================================================================== */
 function blowCandle(idx) {
@@ -1289,9 +1596,24 @@ function blowCandle(idx) {
     playPuffSound();
     state.candlesRemaining--;
 
+    const counterEl = document.getElementById("cake-wish-counter");
+    if (counterEl) {
+        counterEl.innerText = state.candlesRemaining > 0
+            ? `🕯️ ${state.candlesRemaining} Candle${state.candlesRemaining > 1 ? "s" : ""} Left`
+            : "✨ All Wishes Made!";
+    }
+
     if (state.candlesRemaining === 0) {
         addTimeout(() => triggerCakeClimax(), 350);
     }
+}
+
+function blowAllCandles() {
+    const candles = Array.from(document.querySelectorAll(".candle:not(.blown)"));
+    candles.forEach((c, i) => {
+        const idx = Number(c.dataset.idx);
+        addTimeout(() => blowCandle(idx), i * 110);
+    });
 }
 
 function triggerCakeClimax() {
@@ -1299,10 +1621,14 @@ function triggerCakeClimax() {
     fireConfettiCannon();
     ensureMusicPlaying(CONFIG.song.creditsVolume || 95);
 
+    const glow = document.getElementById("cake-ambient-glow");
+    const blowAllWrap = document.getElementById("cake-blow-all-wrap");
     const banner = document.getElementById("cake-celebration-banner");
     const continueWrap = document.getElementById("cake-continue-wrap");
     const instruction = document.getElementById("cake-instruction");
 
+    if (glow) glow.classList.add("dimmed");
+    if (blowAllWrap) blowAllWrap.style.display = "none";
     if (instruction) instruction.style.display = "none";
     if (banner) banner.style.display = "block";
     if (continueWrap) continueWrap.style.display = "block";
@@ -1313,7 +1639,34 @@ function triggerCakeClimax() {
 
 function proceedAfterCake() {
     if (CONFIG.voiceNoteEnabled) goToScene("scene-voicenote");
-    else goToScene("scene-credits");
+    else goToScene("scene-finale-mosaic");
+}
+
+/* ==========================================================================
+   SCENE 7.5: GRAND 17-PHOTO MOSAIC & FINAL BIRTHDAY BLESSING
+   ========================================================================== */
+function initFinaleMosaic() {
+    const wall = document.getElementById("mosaic-bg-wall");
+    if (wall && wall.children.length === 0) {
+        CONFIG.scenes.forEach(s => {
+            const tile = document.createElement("div");
+            tile.className = "mosaic-tile";
+            tile.innerHTML = `<img src="${s.img}" onerror="this.onerror=null;this.src='${s.fallbackImg}'" alt="${s.title}" style="object-position: ${s.focus};">`;
+            wall.appendChild(tile);
+        });
+    }
+
+    const tiles = document.querySelectorAll("#mosaic-bg-wall .mosaic-tile");
+    tiles.forEach((t, i) => {
+        t.classList.remove("shown");
+        addTimeout(() => t.classList.add("shown"), 80 + i * 75);
+    });
+
+    const lines = document.querySelectorAll("#mosaic-wish-lines .mosaic-line");
+    lines.forEach((line, i) => {
+        line.classList.remove("shown");
+        addTimeout(() => line.classList.add("shown"), 450 + i * 650);
+    });
 }
 
 function fireConfettiCannon() {
@@ -1477,9 +1830,15 @@ function replayExperience() {
 
     // Reset cake, curtains, credits, footer heart & OST lyric subtitle
     document.querySelectorAll(".candle").forEach(c => c.classList.remove("blown"));
+    const glow = document.getElementById("cake-ambient-glow");
+    const blowAllWrap = document.getElementById("cake-blow-all-wrap");
+    const wishCounter = document.getElementById("cake-wish-counter");
     const banner = document.getElementById("cake-celebration-banner");
     const continueWrap = document.getElementById("cake-continue-wrap");
     const instruction = document.getElementById("cake-instruction");
+    if (glow) glow.classList.remove("dimmed");
+    if (blowAllWrap) blowAllWrap.style.display = "block";
+    if (wishCounter) wishCounter.innerText = "🕯️ 5 Candles Lit · Tap to Blow";
     if (banner) banner.style.display = "none";
     if (continueWrap) continueWrap.style.display = "none";
     if (instruction) instruction.style.display = "block";
@@ -1613,12 +1972,12 @@ window.addEventListener("DOMContentLoaded", () => {
     const now = Date.now();
 
     if (sceneParam && document.getElementById(`scene-${sceneParam}`)) {
-        if (sceneParam !== "countdown" && sceneParam !== "blossom") {
+        if (sceneParam !== "countdown" && sceneParam !== "blossom" && sceneParam !== "bubu-invite" && sceneParam !== "photo-loop" && sceneParam !== "gallery") {
             document.body.classList.add("letterbox-active");
         }
         goToScene(`scene-${sceneParam}`);
     } else if (isPreview) {
-        goToScene("scene-blossom");
+        goToScene("scene-bubu-invite");
     } else {
         // Run goToScene FIRST so clearAllSceneTimers() doesn't cancel initCountdown()
         goToScene("scene-countdown");
@@ -1626,9 +1985,23 @@ window.addEventListener("DOMContentLoaded", () => {
     }
 
     initParticleCanvas();
+
+    // First-gesture music unlock so song starts right on the YES/NO page even if browser blocks unmuted autoplay
+    const unlockMusicOnce = () => {
+        if (state.currentScene !== "scene-countdown" && !state.audioPlaying) {
+            ensureMusicPlaying(65);
+        }
+        document.removeEventListener("pointerdown", unlockMusicOnce);
+        document.removeEventListener("keydown", unlockMusicOnce);
+    };
+    document.addEventListener("pointerdown", unlockMusicOnce, { passive: true });
+    document.addEventListener("keydown", unlockMusicOnce, { passive: true });
 });
 
 window.unlockPremiere = unlockPremiere;
+window.handleBubuYes = handleBubuYes;
+window.handleBubuNo = handleBubuNo;
+window.handleBubuTryAgain = handleBubuTryAgain;
 window.handleBlossomClick = handleBlossomClick;
 window.pressPin = pressPin;
 window.backspacePin = backspacePin;
@@ -1639,13 +2012,15 @@ window.proceedFromPrologue = proceedFromPrologue;
 window.advanceStage = advanceStage;
 window.handleLetterCardTap = handleLetterCardTap;
 window.nextLetterCard = nextLetterCard;
-window.toggleGalleryAutoplay = toggleGalleryAutoplay;
+window.scatterPolaroids = scatterPolaroids;
 window.proceedAfterGallery = proceedAfterGallery;
 window.openLightbox = openLightbox;
 window.closeLightbox = closeLightbox;
 window.lightboxNav = lightboxNav;
 window.closeOpenWhenModal = closeOpenWhenModal;
+window.revealAllTributeLines = revealAllTributeLines;
 window.blowCandle = blowCandle;
+window.blowAllCandles = blowAllCandles;
 window.proceedAfterCake = proceedAfterCake;
 window.toggleVoiceNote = toggleVoiceNote;
 window.revealFinalCardNow = revealFinalCardNow;

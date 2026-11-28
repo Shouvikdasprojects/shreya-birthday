@@ -352,6 +352,127 @@ body.letterbox-active .letterbox-bar { height: var(--lb-h); }
 }
 
 /* ==========================================================================
+   SCENE 0.25: CUTE BUBU & DUDU INVITE (YES / NO -> WHY DID U CLICK NO)
+   ========================================================================== */
+#scene-bubu-invite {
+    background: transparent;
+    position: relative;
+    overflow: hidden;
+    padding: 24px 16px;
+    color: #4a202c;
+}
+
+.bubu-heart-bg {
+    position: absolute;
+    width: min(560px, 92vw);
+    height: min(500px, 84vw);
+    background: radial-gradient(circle, rgba(255, 224, 232, 0.92) 0%, rgba(252, 200, 214, 0.45) 68%, transparent 72%);
+    clip-path: path('M 280 480 C 120 370 10 270 10 155 C 10 70 78 10 155 10 C 210 10 258 42 280 86 C 302 42 350 10 405 10 C 482 10 550 70 550 155 C 550 270 440 370 280 480 Z');
+    opacity: 0.7;
+    pointer-events: none;
+    z-index: 1;
+    animation: heartBgBeat 3.6s ease-in-out infinite;
+}
+@keyframes heartBgBeat {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.03); }
+}
+
+.bubu-view {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    z-index: 10;
+    max-width: 560px;
+    width: 100%;
+    animation: bubuPopIn 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.bubu-view.active { display: flex; }
+
+@keyframes bubuPopIn {
+    0% { opacity: 0; transform: scale(0.9) translateY(14px); }
+    100% { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+.bubu-heading {
+    font-family: var(--font-chalk), var(--font-sans);
+    font-size: clamp(1.75rem, 5vw, 2.55rem);
+    font-weight: 700;
+    color: #d94326;
+    text-shadow: 0 2px 0 #fff, 0 4px 12px rgba(217, 67, 38, 0.18);
+    line-height: 1.25;
+    margin-bottom: 18px;
+}
+.bubu-no-heading { transform: rotate(-2deg); margin-bottom: 10px; }
+
+.bubu-stage {
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 24px;
+    min-height: 180px;
+}
+
+.bubu-char {
+    width: clamp(135px, 36vw, 178px);
+    height: auto;
+    filter: drop-shadow(0 8px 14px rgba(114, 47, 66, 0.16));
+}
+.bubu-box-bear { animation: bubuBounce 2.2s ease-in-out infinite; }
+.bubu-brown-bear { animation: bubuBounce 2.2s ease-in-out infinite 0.35s; }
+.bubu-angry-duo { width: clamp(190px, 52vw, 235px); }
+.bubu-grumpy-top { animation: bubuGrumpyTap 0.65s ease-in-out infinite alternate; transform-origin: center bottom; }
+
+@keyframes bubuBounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-7px); }
+}
+@keyframes bubuGrumpyTap {
+    0% { transform: translateY(0) rotate(-1.5deg); }
+    100% { transform: translateY(-5px) rotate(1.5deg); }
+}
+
+.bubu-heart { animation: floatTinyHeart 2s ease-in-out infinite; transform-origin: center; }
+.bubu-heart.h2 { animation-delay: 0.7s; }
+@keyframes floatTinyHeart {
+    0%, 100% { transform: translateY(0) scale(1); opacity: 0.85; }
+    50% { transform: translateY(-6px) scale(1.12); opacity: 1; }
+}
+
+.bubu-btn-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+    flex-wrap: wrap;
+}
+
+.bubu-pill-btn {
+    position: relative;
+    min-width: 132px;
+    padding: 12px 30px;
+    border-radius: 50px;
+    border: 2.5px solid #9b2915;
+    background: linear-gradient(180deg, #ef532a 0%, #d43817 100%);
+    color: #fff;
+    font-family: var(--font-sans);
+    font-size: 1.25rem;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    cursor: pointer;
+    box-shadow: 0 8px 20px rgba(212, 56, 23, 0.35), inset 0 4px 6px rgba(255, 255, 255, 0.35);
+    transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease;
+}
+.bubu-pill-btn:hover { transform: translateY(-3px) scale(1.06); box-shadow: 0 12px 26px rgba(212, 56, 23, 0.48); }
+.bubu-pill-btn:active { transform: translateY(1px) scale(0.95); }
+.bubu-try-btn { min-width: 190px; }
+
+/* ==========================================================================
    THEME: BLOSSOM ENTRY (PASTEL FLORAL PURITY + FLOATING PETALS)
    ========================================================================== */
 body.theme-blossom {
@@ -670,145 +791,275 @@ body.theme-blossom #confetti-canvas {
 .timeline-card.expanded .timeline-card-body { max-height: 140px; opacity: 1; margin-top: 10px; }
 
 /* ==========================================================================
-   SCENE 6: THE HEROINE IN 16 TAKES (FULL-SCREEN HORIZONTAL AUTO-ROLLING FILM)
+   SCENE 5.8: EDITORIAL PHOTO LOOP-DE-LOOP RIBBON (BEFORE 17 TAKES)
    ========================================================================== */
-#scene-gallery { padding: 72px 0 110px; overflow: hidden; }
-.gallery-full-container { width: 100%; max-width: 720px; margin: 0 auto; padding: 0 20px; text-align: center; }
-.gallery-title { font-family: var(--font-serif); font-size: clamp(2rem, 5vw, 3.2rem); font-weight: 800; color: #fff; margin-bottom: 8px; }
-.gallery-subtitle { color: rgba(255, 255, 255, 0.72); font-size: 0.92rem; margin-bottom: 16px; }
-
-.gallery-reel-controls { display: flex; justify-content: center; margin-bottom: 20px; }
-.hero-autoplay-btn {
-    padding: 8px 20px;
-    background: rgba(230, 32, 64, 0.88);
-    border: 1px solid rgba(255, 255, 255, 0.35);
-    border-radius: 30px;
-    color: #fff;
-    font-size: 0.8rem;
-    font-weight: 600;
-    letter-spacing: 1px;
-    cursor: pointer;
-    box-shadow: 0 6px 20px rgba(230, 32, 64, 0.45);
-    transition: transform 0.2s ease, background 0.2s ease;
+body.theme-editorial {
+    background: #f5f3ee !important;
 }
-.hero-autoplay-btn:hover { transform: scale(1.05); }
-.hero-autoplay-btn.playing { background: linear-gradient(135deg, #d4af37, #fbe38b); color: #170910; }
+body.theme-editorial .cinematic-aurora,
+body.theme-editorial .cinematic-vignette,
+body.theme-editorial .cinematic-grain,
+body.theme-editorial #particle-canvas {
+    opacity: 0 !important;
+    pointer-events: none !important;
+}
 
-/* Full-Width Side-by-Side 35mm Cinema Reel */
-.horizontal-film-marquee {
+#scene-photo-loop {
+    background: #f5f3ee;
+    color: #2b3036;
+    padding: 72px 20px 100px;
+    overflow: hidden;
     position: relative;
-    width: 100%;
-    background: #09080c;
-    border-top: 2px solid #28242e;
-    border-bottom: 2px solid #28242e;
-    box-shadow: 0 25px 70px rgba(0, 0, 0, 0.95), 0 0 40px rgba(212, 175, 55, 0.14);
-    padding: 16px 0;
-    overflow: hidden;
 }
 
-.sprocket-horizontal {
+.photo-loop-layout {
     width: 100%;
-    height: 14px;
-    background: repeating-linear-gradient(
-        90deg,
-        transparent 0px,
-        transparent 18px,
-        rgba(255, 255, 255, 0.28) 18px,
-        rgba(255, 255, 255, 0.28) 32px
-    );
-    pointer-events: none;
-}
-.sprocket-h-top { margin-bottom: 14px; }
-.sprocket-h-bottom { margin-top: 14px; }
-
-.film-marquee-viewport {
-    width: 100%;
-    overflow: hidden;
-}
-
-.film-marquee-track {
+    max-width: 1200px;
+    margin: 0 auto;
     display: flex;
-    width: max-content;
-    gap: 22px;
-    padding-right: 22px;
-    animation: filmRollHorizontal 55s linear infinite;
-    will-change: transform;
-}
-
-.horizontal-film-marquee.paused .film-marquee-track,
-.horizontal-film-marquee:hover .film-marquee-track {
-    animation-play-state: paused;
-}
-
-@keyframes filmRollHorizontal {
-    0% { transform: translate3d(0, 0, 0); }
-    100% { transform: translate3d(-50%, 0, 0); }
-}
-
-.hfilm-frame {
-    flex: 0 0 clamp(230px, 64vw, 310px);
-    background: #141218;
-    border: 1.5px solid rgba(212, 175, 55, 0.35);
-    border-radius: 16px;
-    overflow: hidden;
-    cursor: pointer;
-    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.85);
-    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
     position: relative;
-}
-.hfilm-frame:hover {
-    transform: translateY(-6px) scale(1.03);
-    border-color: var(--gold-light);
-    box-shadow: 0 20px 50px rgba(212, 175, 55, 0.3);
+    min-height: 76vh;
 }
 
-.hfilm-code {
-    display: flex;
-    justify-content: space-between;
-    padding: 7px 12px;
-    background: #0d0c10;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-    font-family: var(--font-mono);
-    font-size: 0.65rem;
-    color: var(--gold);
-    letter-spacing: 1.4px;
+.photo-loop-copy {
+    position: relative;
+    z-index: 20;
+    text-align: left;
+    max-width: 340px;
+    padding: 14px 18px;
+    background: rgba(245, 243, 238, 0.88);
+    backdrop-filter: blur(8px);
+    border-radius: 18px;
 }
 
-.hfilm-img-wrap {
+.loop-title {
+    font-family: var(--font-sans);
+    font-size: clamp(2.4rem, 6vw, 3.8rem);
+    font-weight: 700;
+    line-height: 0.98;
+    letter-spacing: -1.5px;
+    color: #2c3135;
+}
+.loop-title-accent {
+    color: #f39c12;
+    display: inline-block;
+}
+
+.loop-divider {
+    width: 48px;
+    height: 2px;
+    background: #c7c3ba;
+    margin: 16px 0 14px;
+}
+
+.loop-wish-text {
+    font-size: 0.85rem;
+    line-height: 1.55;
+    color: #5c6066;
+    margin-bottom: 22px;
+}
+
+.photo-loop-stage {
+    position: relative;
     width: 100%;
-    height: clamp(300px, 48vh, 420px);
-    overflow: hidden;
-    position: relative;
-    background: #050507;
+    height: clamp(320px, 52vh, 480px);
+    margin-top: 10px;
+    pointer-events: auto;
 }
 
-.hfilm-img-wrap img {
+@media (min-width: 820px) {
+    .photo-loop-layout {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+    }
+    .photo-loop-copy {
+        flex: 0 0 340px;
+        background: rgba(245, 243, 238, 0.92);
+    }
+    .photo-loop-stage {
+        position: absolute;
+        inset: 0;
+        height: 100%;
+        margin-top: 0;
+    }
+}
+
+.loop-photo-tile {
+    position: absolute;
+    width: clamp(58px, 11vw, 88px);
+    height: clamp(58px, 11vw, 88px);
+    border-radius: 6px;
+    overflow: hidden;
+    background: #1a1a1d;
+    border: 2px solid #fff;
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.22);
+    transform-origin: center center;
+    will-change: transform, opacity;
+    cursor: pointer;
+    transition: filter 0.3s ease, box-shadow 0.3s ease;
+    filter: grayscale(100%) contrast(1.06);
+}
+.loop-photo-tile:hover {
+    filter: grayscale(0%) contrast(1.02);
+    box-shadow: 0 14px 32px rgba(243, 156, 18, 0.45);
+    z-index: 30 !important;
+}
+.loop-photo-tile img {
     width: 100%;
     height: 100%;
     object-fit: cover;
     object-position: center 20%;
-    transition: transform 0.6s ease;
-}
-.hfilm-frame:hover .hfilm-img-wrap img {
-    transform: scale(1.06);
+    display: block;
 }
 
-.hfilm-vignette {
+/* ==========================================================================
+   SCENE 6: THE HEROINE IN 17 TAKES (DRAGGABLE POLAROID BOARD & BUTTERFLIES)
+   ========================================================================== */
+#scene-gallery {
+    background: radial-gradient(circle at 50% 35%, #f5f2eb 0%, #e7e2d8 100%);
+    padding: 68px 12px 115px;
+    overflow: hidden;
+    position: relative;
+    justify-content: flex-start;
+}
+
+.gallery-full-container { width: 100%; max-width: 760px; margin: 0 auto; padding: 0 16px; text-align: center; position: relative; z-index: 20; }
+.polaroid-board-title { font-family: var(--font-serif); font-size: clamp(1.9rem, 5vw, 3rem); font-weight: 800; color: #2c2628; margin-bottom: 6px; }
+.polaroid-board-sub { color: #665d60; font-size: 0.9rem; margin-bottom: 14px; }
+
+/* Flying Butterflies */
+.butterfly-layer {
     position: absolute;
     inset: 0;
-    background: linear-gradient(to top, rgba(7, 7, 10, 0.88) 0%, transparent 42%);
+    pointer-events: none;
+    z-index: 35;
+    overflow: hidden;
+}
+
+.butterfly {
+    position: absolute;
+    width: 34px;
+    height: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.14));
+    will-change: transform;
+}
+
+.bf-wing {
+    width: 15px;
+    height: 22px;
+    border-radius: 75% 25% 60% 40%;
+    transform-origin: right center;
+}
+.bf-wing.right {
+    border-radius: 25% 75% 40% 60%;
+    transform-origin: left center;
+}
+.bf-wing.left { animation: bfFlapL 0.28s ease-in-out infinite alternate; }
+.bf-wing.right { animation: bfFlapR 0.28s ease-in-out infinite alternate; }
+.bf-body {
+    width: 3px;
+    height: 16px;
+    background: #5c4d4d;
+    border-radius: 4px;
+    margin: 0 -1px;
+    z-index: 2;
+}
+
+@keyframes bfFlapL {
+    0% { transform: scaleX(1) rotate(-8deg); }
+    100% { transform: scaleX(0.32) rotate(-18deg); }
+}
+@keyframes bfFlapR {
+    0% { transform: scaleX(1) rotate(8deg); }
+    100% { transform: scaleX(0.32) rotate(18deg); }
+}
+
+/* Free-Drag Polaroid Canvas Board */
+.polaroid-board {
+    position: relative;
+    width: 100%;
+    max-width: 1120px;
+    height: clamp(430px, 60vh, 600px);
+    margin: 6px auto 20px;
+    z-index: 15;
+}
+
+.polaroid-drag-card {
+    position: absolute;
+    width: clamp(128px, 30vw, 178px);
+    background: #fff;
+    padding: 8px 8px 26px;
+    border-radius: 6px;
+    box-shadow: 0 10px 26px rgba(45, 32, 36, 0.22), 0 2px 6px rgba(0, 0, 0, 0.1);
+    cursor: grab;
+    user-select: none;
+    touch-action: none;
+    transition: box-shadow 0.2s ease, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: transform, left, top;
+}
+.polaroid-drag-card.dragging {
+    cursor: grabbing;
+    transition: box-shadow 0.15s ease;
+    box-shadow: 0 24px 48px rgba(45, 32, 36, 0.36);
+}
+
+.polaroid-heart-pin {
+    position: absolute;
+    top: -10px;
+    right: 10px;
+    font-size: 1.25rem;
+    filter: drop-shadow(0 3px 5px rgba(230, 32, 64, 0.38));
+    pointer-events: none;
+    transform: rotate(12deg);
+}
+
+.polaroid-drag-img-wrap {
+    width: 100%;
+    height: clamp(128px, 30vw, 174px);
+    overflow: hidden;
+    background: #f0ece6;
+    border-radius: 3px;
+}
+.polaroid-drag-img-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 20%;
+    pointer-events: none;
+    display: block;
+}
+
+.polaroid-drag-label {
+    font-family: var(--font-script);
+    font-size: clamp(1rem, 2.8vw, 1.2rem);
+    font-weight: 700;
+    color: #3d2e32;
+    margin-top: 6px;
+    text-align: center;
+    line-height: 1.1;
     pointer-events: none;
 }
 
-.hfilm-meta {
-    position: absolute;
-    bottom: 0; left: 0; right: 0;
-    padding: 14px 16px;
-    text-align: left;
-    z-index: 4;
+.polaroid-board-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    position: relative;
+    z-index: 25;
 }
-.gallery-scene-tag { font-size: 0.68rem; font-weight: 700; color: var(--crimson); letter-spacing: 1.5px; text-transform: uppercase; }
-.hfilm-title { font-family: var(--font-serif); font-size: 1.25rem; font-weight: 800; color: #fff; margin-top: 2px; }
+.polaroid-shuffle-btn {
+    background: rgba(44, 38, 40, 0.85) !important;
+    color: #fff !important;
+    border-color: rgba(44, 38, 40, 0.3) !important;
+}
 
 .gallery-nav-actions { margin-top: 28px; }
 
@@ -861,20 +1112,210 @@ body.theme-blossom #confetti-canvas {
 .openwhen-close-btn { position: absolute; top: 16px; right: 18px; background: none; border: none; font-size: 1.2rem; color: #888; cursor: pointer; }
 
 /* ==========================================================================
+   SCENE 6.8: 19 -> 20 MILESTONE TRANSITION & HEARTFELT TRIBUTE NOTE
+   ========================================================================== */
+#scene-twenty-tribute {
+    padding: 68px 16px 110px;
+    justify-content: flex-start;
+}
+
+.twenty-tribute-wrapper {
+    width: 100%;
+    max-width: 640px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.milestone-19-20 {
+    text-align: center;
+    padding: 20px 10px;
+    transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.milestone-digits-stage {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+    min-height: 110px;
+    margin: 8px 0;
+}
+
+.milestone-num {
+    font-family: var(--font-serif);
+    font-size: clamp(3.6rem, 12vw, 5.6rem);
+    font-weight: 900;
+    line-height: 1;
+    display: inline-block;
+    transition: all 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.num-19 {
+    color: rgba(255, 255, 255, 0.55);
+    transform: scale(1);
+}
+.milestone-19-20.flipped .num-19 {
+    opacity: 0.32;
+    transform: scale(0.68) translateY(-6px);
+    text-decoration: line-through;
+}
+
+.milestone-arrow {
+    font-size: 1.8rem;
+    color: var(--crimson);
+    opacity: 0;
+    transform: translateX(-10px);
+    transition: all 0.6s ease 0.25s;
+}
+.milestone-19-20.flipped .milestone-arrow {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+.num-20 {
+    color: var(--gold-light);
+    text-shadow: 0 0 24px var(--gold-glow), 0 0 50px rgba(230, 32, 64, 0.45);
+    opacity: 0;
+    transform: scale(0.3) rotate(-18deg);
+}
+.milestone-19-20.flipped .num-20 {
+    opacity: 1;
+    transform: scale(1.12) rotate(0deg);
+    animation: twentyGlowPulse 2.2s ease-in-out infinite 0.8s;
+}
+
+@keyframes twentyGlowPulse {
+    0%, 100% { transform: scale(1.1); filter: drop-shadow(0 0 12px var(--gold-glow)); }
+    50% { transform: scale(1.18); filter: drop-shadow(0 0 28px var(--gold-light)); }
+}
+
+.milestone-caption {
+    font-size: 0.92rem;
+    letter-spacing: 1.5px;
+    color: var(--gold-light);
+    text-transform: uppercase;
+    font-weight: 600;
+    margin-bottom: 18px;
+}
+
+/* Cream Stationery Tribute Note Card */
+.twenty-tribute-card {
+    position: relative;
+    width: 100%;
+    background: linear-gradient(180deg, #fffdf9 0%, #faf4ea 100%);
+    color: #241c1e;
+    border-radius: 22px;
+    border: 2px solid rgba(212, 175, 55, 0.45);
+    box-shadow: 0 25px 70px rgba(0, 0, 0, 0.85), 0 0 35px rgba(212, 175, 55, 0.2);
+    padding: 32px 26px 28px;
+    text-align: left;
+    opacity: 0;
+    transform: translateY(34px) scale(0.95);
+    pointer-events: none;
+    transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1), transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+    cursor: pointer;
+}
+.twenty-tribute-card.visible {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    pointer-events: auto;
+}
+
+.tribute-corner-deco {
+    position: absolute;
+    font-size: 1.35rem;
+    opacity: 0.8;
+    pointer-events: none;
+}
+.deco-tl { top: 12px; right: 16px; }
+.deco-br { bottom: 14px; right: 18px; }
+
+.tribute-note-lines {
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+}
+
+.tribute-line {
+    font-family: var(--font-sans);
+    font-size: clamp(0.88rem, 2.5vw, 0.98rem);
+    line-height: 1.62;
+    color: #261e20;
+    opacity: 0;
+    transform: translateY(10px);
+    transition: opacity 0.65s ease, transform 0.65s ease;
+}
+.tribute-line.shown {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.tribute-cta-wrap {
+    margin-top: 24px;
+    text-align: center;
+    opacity: 0;
+    transform: translateY(10px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+}
+.tribute-cta-wrap.shown {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* ==========================================================================
    SCENE 7: BIRTHDAY CAKE & SMOKE WISPS
    ========================================================================== */
 .cake-theatrical-box { width: 100%; max-width: 580px; margin: 0 auto; text-align: center; }
 .cake-headline { font-family: var(--font-serif); font-size: clamp(2rem, 5vw, 3.2rem); font-weight: 800; color: #fff; margin-bottom: 6px; }
-.cake-subtext { color: rgba(255, 255, 255, 0.7); font-size: 0.95rem; margin-bottom: 30px; }
-.cake-3d-stage { position: relative; width: 300px; height: 280px; margin: 0 auto 30px; perspective: 800px; }
-.cake-table-surface { position: absolute; bottom: 0; left: -20px; width: 340px; height: 40px; background: radial-gradient(ellipse at center, rgba(212, 175, 55, 0.28) 0%, transparent 70%); border-radius: 50%; }
-.cake-plate { position: absolute; bottom: 10px; left: 20px; width: 260px; height: 26px; background: linear-gradient(to bottom, #f2f2f2 0%, #d8d8d8 100%); border-radius: 50%; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.8); }
+.cake-subtext { color: rgba(255, 255, 255, 0.72); font-size: 0.95rem; margin-bottom: 14px; }
+
+.cake-wish-counter {
+    display: inline-block;
+    padding: 5px 16px;
+    border-radius: 20px;
+    background: rgba(212, 175, 55, 0.14);
+    border: 1px solid rgba(212, 175, 55, 0.35);
+    color: var(--gold-light);
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 1px;
+    margin-bottom: 22px;
+}
+
+.cake-3d-stage { position: relative; width: 300px; height: 295px; margin: 0 auto 22px; perspective: 800px; }
+.cake-ambient-glow {
+    position: absolute;
+    top: -10px; left: 50%;
+    transform: translateX(-50%);
+    width: 260px; height: 220px;
+    background: radial-gradient(circle, rgba(255, 195, 85, 0.28) 0%, rgba(230, 32, 64, 0.12) 45%, transparent 72%);
+    filter: blur(18px);
+    pointer-events: none;
+    transition: opacity 0.8s ease;
+    animation: candleRoomGlow 2.2s ease-in-out infinite alternate;
+}
+.cake-ambient-glow.dimmed { opacity: 0.15; }
+@keyframes candleRoomGlow {
+    0% { transform: translateX(-50%) scale(0.95); opacity: 0.8; }
+    100% { transform: translateX(-50%) scale(1.08); opacity: 1; }
+}
+
+.cake-table-surface { position: absolute; bottom: 0; left: -20px; width: 340px; height: 40px; background: radial-gradient(ellipse at center, rgba(212, 175, 55, 0.32) 0%, transparent 70%); border-radius: 50%; }
+.cake-plate { position: absolute; bottom: 10px; left: 20px; width: 260px; height: 26px; background: linear-gradient(to bottom, #ffffff 0%, #d4d4d8 100%); border-radius: 50%; box-shadow: 0 12px 32px rgba(0, 0, 0, 0.85); }
 .cake-assembly { position: absolute; bottom: 24px; left: 50%; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; }
-.cake-topper-20 { font-family: var(--font-serif); font-size: 3.2rem; font-weight: 900; color: var(--gold-light); text-shadow: 0 0 15px var(--gold-glow), 0 0 32px var(--gold-glow); margin-bottom: -10px; z-index: 10; animation: topperShimmer 2s infinite alternate ease-in-out; }
+
+.cake-topper-wrap { display: flex; align-items: center; gap: 8px; margin-bottom: -10px; z-index: 10; }
+.topper-sparkle { color: var(--gold-light); font-size: 1.1rem; animation: sparkleTwinkle 1.4s ease-in-out infinite alternate; }
+.topper-sparkle.s2 { animation-delay: 0.6s; }
+@keyframes sparkleTwinkle { 0% { opacity: 0.3; transform: scale(0.8); } 100% { opacity: 1; transform: scale(1.25); } }
+
+.cake-topper-20 { font-family: var(--font-serif); font-size: 3.3rem; font-weight: 900; color: var(--gold-light); text-shadow: 0 0 15px var(--gold-glow), 0 0 32px var(--gold-glow); animation: topperShimmer 2s infinite alternate ease-in-out; }
 @keyframes topperShimmer { 0% { transform: scale(1); } 100% { transform: scale(1.06); } }
 .cake-candles-row { display: flex; gap: 20px; z-index: 5; margin-bottom: -4px; }
-.candle { position: relative; width: 10px; height: 42px; cursor: pointer; display: flex; flex-direction: column; align-items: center; }
-.flame { width: 14px; height: 22px; background: radial-gradient(ellipse at bottom, #fff 0%, #ffdf78 40%, #ff4b1f 85%, transparent 100%); border-radius: 50% 50% 35% 35% / 60% 60% 40% 40%; box-shadow: 0 0 16px #ff7b00, 0 0 32px #ff2a00; animation: flameFlicker 0.14s infinite alternate ease-in-out; transform-origin: bottom center; }
+.candle { position: relative; width: 10px; height: 42px; cursor: pointer; display: flex; flex-direction: column; align-items: center; transition: transform 0.2s ease; }
+.candle:hover { transform: scale(1.12); }
+.flame { width: 14px; height: 22px; background: radial-gradient(ellipse at bottom, #fff 0%, #ffdf78 40%, #ff4b1f 85%, transparent 100%); border-radius: 50% 50% 35% 35% / 60% 60% 40% 40%; box-shadow: 0 0 18px #ff7b00, 0 0 36px #ff2a00; animation: flameFlicker 0.14s infinite alternate ease-in-out; transform-origin: bottom center; }
 .candle.blown .flame { display: none; }
 .smoke-wisp { position: absolute; top: -12px; width: 8px; height: 22px; background: rgba(220, 220, 230, 0.65); border-radius: 50%; filter: blur(4px); opacity: 0; pointer-events: none; }
 .candle.blown .smoke-wisp { animation: smokeRise 1.4s ease-out forwards; }
@@ -882,14 +1323,132 @@ body.theme-blossom #confetti-canvas {
 @keyframes flameFlicker { 0% { transform: rotate(-2deg) scale(0.95); } 100% { transform: rotate(3deg) scale(1.06); } }
 .wick { width: 2px; height: 6px; background: #333; }
 .wax { width: 10px; height: 32px; background: repeating-linear-gradient(45deg, #fff, #fff 6px, var(--crimson) 6px, var(--crimson) 12px); border-radius: 3px; }
-.cake-layer { border-radius: 12px 12px 6px 6px; position: relative; box-shadow: 0 8px 20px rgba(0, 0, 0, 0.6); }
+.cake-layer { border-radius: 12px 12px 6px 6px; position: relative; box-shadow: 0 10px 22px rgba(0, 0, 0, 0.65); overflow: hidden; }
 .layer-top { width: 140px; height: 44px; background: linear-gradient(135deg, #e62040 0%, #900a1c 100%); z-index: 4; }
 .layer-middle { width: 190px; height: 52px; background: linear-gradient(135deg, #f7d070 0%, #c49520 100%); z-index: 3; }
-.layer-bottom { width: 240px; height: 60px; background: linear-gradient(135deg, #40050e 0%, #1a0105 100%); z-index: 2; }
-.frosting-drips { position: absolute; top: 0; left: 0; width: 100%; height: 12px; background: repeating-linear-gradient(90deg, #fff, #fff 16px, transparent 16px, transparent 24px); border-radius: 0 0 6px 6px; opacity: 0.85; }
+.layer-bottom { width: 240px; height: 60px; background: linear-gradient(135deg, #520612 0%, #1d0206 100%); z-index: 2; }
+.frosting-drips { position: absolute; top: 0; left: 0; width: 100%; height: 12px; background: repeating-linear-gradient(90deg, #fff, #fff 16px, transparent 16px, transparent 24px); border-radius: 0 0 6px 6px; opacity: 0.9; }
+.cake-pearl-trim {
+    position: absolute; bottom: 0; left: 0; width: 100%; height: 6px;
+    background: radial-gradient(circle, var(--gold-light) 2.5px, transparent 3px);
+    background-size: 10px 6px;
+    opacity: 0.85;
+}
+
+.cake-blow-all-wrap { margin-bottom: 10px; }
+.cake-blow-all-btn {
+    padding: 9px 22px;
+    border-radius: 24px;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(212, 175, 55, 0.45);
+    color: var(--gold-light);
+    font-size: 0.82rem;
+    font-weight: 600;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: transform 0.2s ease, background 0.2s ease;
+}
+.cake-blow-all-btn:hover { transform: scale(1.05); background: rgba(212, 175, 55, 0.22); }
 .celebration-title { font-family: var(--font-serif); font-size: clamp(1.8rem, 5vw, 2.8rem); color: var(--gold-light); text-shadow: 0 0 20px var(--gold-glow); margin-bottom: 8px; animation: bounceIn 0.8s cubic-bezier(0.22, 1, 0.36, 1); }
 .celebration-subtitle { color: rgba(255, 255, 255, 0.9); font-size: 1.05rem; }
 @keyframes bounceIn { 0% { transform: scale(0.6); opacity: 0; } 80% { transform: scale(1.08); opacity: 1; } 100% { transform: scale(1); } }
+
+/* ==========================================================================
+   SCENE 7.5: GRAND 17-PHOTO MOSAIC & FINAL BIRTHDAY BLESSING
+   ========================================================================== */
+#scene-finale-mosaic {
+    position: relative;
+    overflow: hidden;
+    padding: 76px 16px 110px;
+}
+
+.mosaic-bg-wall {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(clamp(90px, 22vw, 150px), 1fr));
+    gap: 10px;
+    padding: 12px;
+    opacity: 0.52;
+    pointer-events: none;
+    z-index: 2;
+    align-content: center;
+}
+
+.mosaic-tile {
+    aspect-ratio: 1 / 1.12;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1.5px solid rgba(212, 175, 55, 0.45);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.7);
+    opacity: 0;
+    transform: scale(0.7) translateY(20px);
+    transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1), transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.mosaic-tile.shown {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+    animation: mosaicFloat 5s ease-in-out infinite alternate;
+}
+.mosaic-tile:nth-child(even).shown { animation-delay: 1.2s; animation-direction: alternate-reverse; }
+
+@keyframes mosaicFloat {
+    0% { transform: translateY(0) scale(1); }
+    100% { transform: translateY(-6px) scale(1.03); }
+}
+
+.mosaic-tile img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 20%;
+    display: block;
+}
+
+.mosaic-blessing-card {
+    position: relative;
+    z-index: 15;
+    max-width: 560px;
+    background: rgba(16, 10, 18, 0.86);
+    border: 1.5px solid rgba(212, 175, 55, 0.45);
+    box-shadow: 0 30px 80px rgba(0, 0, 0, 0.95), 0 0 50px rgba(212, 175, 55, 0.18);
+}
+
+.mosaic-title {
+    font-family: var(--font-serif);
+    font-size: clamp(1.8rem, 5vw, 2.7rem);
+    font-weight: 800;
+    color: var(--gold-light);
+    margin-bottom: 18px;
+}
+
+.mosaic-wish-lines {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    text-align: left;
+}
+
+.mosaic-line {
+    font-family: var(--font-serif);
+    font-size: clamp(0.95rem, 2.6vw, 1.06rem);
+    line-height: 1.68;
+    color: rgba(255, 255, 255, 0.92);
+    opacity: 0;
+    transform: translateY(12px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.mosaic-line.shown {
+    opacity: 1;
+    transform: translateY(0);
+}
+.mosaic-signoff {
+    color: var(--gold-light);
+    font-weight: 700;
+    font-style: italic;
+    text-align: center;
+    margin-top: 6px;
+}
 
 /* ==========================================================================
    SCENE 8 & 9: VOICE NOTE, END CREDITS & FINAL CLIMAX CARD

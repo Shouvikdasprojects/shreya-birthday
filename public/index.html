@@ -43,13 +43,13 @@
         <button id="music-retry-chip" class="music-retry-chip" style="display: none;" onclick="retryMusic()" aria-label="Retry Music">
             <span>⚠️ Tap to retry music</span>
         </button>
-        <button id="audio-toggle-btn" class="audio-toggle-btn" aria-label="Toggle Sound" onclick="toggleAudio()">
+        <button id="audio-toggle-btn" class="audio-toggle-btn playing" aria-label="Toggle Sound" onclick="toggleAudio()">
             <span class="eq-bars" aria-hidden="true">
                 <span class="eq-bar"></span>
                 <span class="eq-bar"></span>
                 <span class="eq-bar"></span>
             </span>
-            <span id="audio-btn-label">Music Off</span>
+            <span id="audio-btn-label">Music On</span>
         </button>
     </div>
 
@@ -92,6 +92,121 @@
                 <button id="btn-enter-premiere" class="btn-cinema btn-gold" onclick="unlockPremiere()">
                     <span id="btn-enter-label">🎬 Enter The Premiere</span>
                 </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================================================
+         SCENE 0.25: CUTE BEAR INVITE (YES / NO -> WHY DID U CLICK NO -> TRY AGAIN)
+         ========================================================================== -->
+    <section id="scene-bubu-invite" class="scene">
+        <div class="bubu-heart-bg" aria-hidden="true"></div>
+
+        <!-- State A: "I made something special for u / do u wanna see it?" -->
+        <div id="bubu-ask-view" class="bubu-view active">
+            <h2 class="bubu-heading">I made something special for u<br>do u wanna see it?</h2>
+
+            <div class="bubu-stage">
+                <!-- Cute Panda-Bear in Gift Box (Left) -->
+                <svg class="bubu-char bubu-box-bear" viewBox="0 0 180 175" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <!-- Floating hearts -->
+                    <path class="bubu-heart h1" d="M32 38 C28 30 16 32 18 42 C20 50 32 56 32 56 C32 56 44 50 46 42 C48 32 36 30 32 38 Z" fill="#f4978e"/>
+                    <path class="bubu-heart h2" d="M148 52 C145 46 136 48 138 55 C139 61 148 66 148 66 C148 66 157 61 158 55 C160 48 151 46 148 52 Z" fill="#f4978e"/>
+                    <!-- Ears -->
+                    <circle cx="52" cy="48" r="14" fill="#4a3728"/>
+                    <circle cx="114" cy="48" r="14" fill="#4a3728"/>
+                    <!-- Head -->
+                    <ellipse cx="83" cy="80" rx="44" ry="38" fill="#eaf4f4" stroke="#4a3728" stroke-width="3.5"/>
+                    <!-- Blush cheeks -->
+                    <ellipse cx="56" cy="88" rx="9" ry="6" fill="#fbc4ab" opacity="0.85"/>
+                    <ellipse cx="110" cy="88" rx="9" ry="6" fill="#fbc4ab" opacity="0.85"/>
+                    <!-- Eyes & happy mouth -->
+                    <circle cx="70" cy="76" r="4" fill="#2b1d14"/>
+                    <circle cx="96" cy="76" r="4" fill="#2b1d14"/>
+                    <path d="M80 80 Q84 91 88 80 Z" fill="#f28482" stroke="#4a3728" stroke-width="2"/>
+                    <!-- Gift Box -->
+                    <rect x="34" y="108" width="98" height="46" rx="6" fill="#f6e58d" stroke="#4a3728" stroke-width="3.5"/>
+                    <path d="M28 108 L46 98 L120 98 L138 108 Z" fill="#f9ca24" stroke="#4a3728" stroke-width="3"/>
+                    <!-- Sun/flower sticker on box -->
+                    <circle cx="50" cy="134" r="10" fill="#f0932b" opacity="0.7"/>
+                    <!-- Little paws on box rim -->
+                    <ellipse cx="64" cy="108" rx="10" ry="6" fill="#eaf4f4" stroke="#4a3728" stroke-width="3"/>
+                    <ellipse cx="102" cy="108" rx="10" ry="6" fill="#eaf4f4" stroke="#4a3728" stroke-width="3"/>
+                </svg>
+
+                <!-- Cute Brown Bear Sitting (Right) -->
+                <svg class="bubu-char bubu-brown-bear" viewBox="0 0 180 175" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <!-- Soft blue wing/pillow behind -->
+                    <ellipse cx="52" cy="116" rx="18" ry="26" fill="#81ecec" stroke="#4a3728" stroke-width="3"/>
+                    <ellipse cx="122" cy="116" rx="18" ry="26" fill="#81ecec" stroke="#4a3728" stroke-width="3"/>
+                    <!-- Body -->
+                    <ellipse cx="87" cy="122" rx="34" ry="30" fill="#c79b6d" stroke="#4a3728" stroke-width="3.5"/>
+                    <!-- Ears -->
+                    <circle cx="52" cy="54" r="13" fill="#c79b6d" stroke="#4a3728" stroke-width="3.5"/>
+                    <circle cx="122" cy="54" r="13" fill="#c79b6d" stroke="#4a3728" stroke-width="3.5"/>
+                    <!-- Head -->
+                    <ellipse cx="87" cy="82" rx="44" ry="36" fill="#c79b6d" stroke="#4a3728" stroke-width="3.5"/>
+                    <!-- Blush -->
+                    <ellipse cx="58" cy="90" rx="9" ry="6" fill="#f8a5c2" opacity="0.75"/>
+                    <ellipse cx="116" cy="90" rx="9" ry="6" fill="#f8a5c2" opacity="0.75"/>
+                    <!-- Eyes & cute 'w' mouth -->
+                    <circle cx="72" cy="80" r="4" fill="#2b1d14"/>
+                    <circle cx="102" cy="80" r="4" fill="#2b1d14"/>
+                    <path d="M81 84 Q84 90 87 84 Q90 90 93 84" fill="none" stroke="#4a3728" stroke-width="2.5" stroke-linecap="round"/>
+                    <!-- Little waving paw -->
+                    <ellipse cx="105" cy="112" rx="9" ry="14" transform="rotate(-18 105 112)" fill="#c79b6d" stroke="#4a3728" stroke-width="3"/>
+                    <!-- Tiny phone on floor -->
+                    <polygon points="122,148 152,142 162,158 132,164" fill="#dff9fb" stroke="#4a3728" stroke-width="2.5"/>
+                </svg>
+            </div>
+
+            <div class="bubu-btn-row">
+                <button class="bubu-pill-btn bubu-yes-btn" onclick="handleBubuYes()">YES</button>
+                <button class="bubu-pill-btn bubu-no-btn" onclick="handleBubuNo()">NO</button>
+            </div>
+        </div>
+
+        <!-- State B: "Why did u click no!" + TRY AGAIN -->
+        <div id="bubu-no-view" class="bubu-view">
+            <h2 class="bubu-heading bubu-no-heading">Why did u click no!</h2>
+
+            <div class="bubu-stage bubu-no-stage">
+                <svg class="bubu-char bubu-angry-duo" viewBox="0 0 220 190" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <!-- Squished Sad Brown Bear (Bottom) -->
+                    <ellipse cx="110" cy="148" rx="68" ry="30" fill="#c79b6d" stroke="#4a3728" stroke-width="3.5"/>
+                    <circle cx="58" cy="126" r="12" fill="#c79b6d" stroke="#4a3728" stroke-width="3.5"/>
+                    <circle cx="162" cy="126" r="12" fill="#c79b6d" stroke="#4a3728" stroke-width="3.5"/>
+                    <!-- Sad eyes & wobbling mouth -->
+                    <path d="M84 142 Q90 137 96 142" fill="none" stroke="#4a3728" stroke-width="3" stroke-linecap="round"/>
+                    <path d="M124 142 Q130 137 136 142" fill="none" stroke="#4a3728" stroke-width="3" stroke-linecap="round"/>
+                    <path d="M103 152 Q107 157 110 152 Q113 157 117 152" fill="none" stroke="#4a3728" stroke-width="2.5" stroke-linecap="round"/>
+                    <ellipse cx="74" cy="152" rx="9" ry="5" fill="#f8a5c2" opacity="0.7"/>
+                    <ellipse cx="146" cy="152" rx="9" ry="5" fill="#f8a5c2" opacity="0.7"/>
+
+                    <!-- Grumpy Cute Panda-Bear Sitting on Top -->
+                    <g class="bubu-grumpy-top">
+                        <ellipse cx="108" cy="98" rx="28" ry="26" fill="#eaf4f4" stroke="#4a3728" stroke-width="3.5"/>
+                        <circle cx="78" cy="36" r="12" fill="#4a3728"/>
+                        <circle cx="138" cy="36" r="12" fill="#4a3728"/>
+                        <ellipse cx="108" cy="64" rx="40" ry="34" fill="#eaf4f4" stroke="#4a3728" stroke-width="3.5"/>
+                        <!-- Angry eyebrows -->
+                        <line x1="86" y1="54" x2="98" y2="60" stroke="#4a3728" stroke-width="3" stroke-linecap="round"/>
+                        <line x1="130" y1="54" x2="118" y2="60" stroke="#4a3728" stroke-width="3" stroke-linecap="round"/>
+                        <circle cx="94" cy="64" r="3.8" fill="#2b1d14"/>
+                        <circle cx="122" cy="64" r="3.8" fill="#2b1d14"/>
+                        <!-- Open shouty mouth -->
+                        <ellipse cx="108" cy="74" rx="4" ry="6" fill="#f28482" stroke="#4a3728" stroke-width="2"/>
+                        <ellipse cx="78" cy="74" rx="8" ry="5" fill="#fbc4ab" opacity="0.8"/>
+                        <ellipse cx="138" cy="74" rx="8" ry="5" fill="#fbc4ab" opacity="0.8"/>
+                        <!-- Paws -->
+                        <circle cx="88" cy="108" r="8" fill="#eaf4f4" stroke="#4a3728" stroke-width="3"/>
+                        <circle cx="128" cy="108" r="8" fill="#eaf4f4" stroke="#4a3728" stroke-width="3"/>
+                    </g>
+                </svg>
+            </div>
+
+            <div class="bubu-btn-row">
+                <button class="bubu-pill-btn bubu-try-btn" onclick="handleBubuTryAgain()">TRY AGAIN</button>
             </div>
         </div>
     </section>
@@ -186,7 +301,7 @@
                         </div>
                         <div>
                             <span class="clapper-label">CAMERA:</span>
-                            <span class="clapper-val chalk-text">16 SCENES OF HER</span>
+                            <span class="clapper-val chalk-text">17 SCENES OF HER</span>
                         </div>
                     </div>
                 </div>
@@ -320,40 +435,60 @@
                 <!-- Populated dynamically -->
             </div>
 
-            <button class="btn-cinema btn-gold" onclick="goToScene('scene-gallery')" style="margin-top: 28px;">
-                <span>Proceed to Gallery Showcase 🎞️</span>
+            <button class="btn-cinema btn-gold" onclick="goToScene('scene-photo-loop')" style="margin-top: 28px;">
+                <span>Proceed to Memories Ribbon 🎞️</span>
             </button>
         </div>
     </section>
 
     <!-- ==========================================================================
-         SCENE 6: THE HEROINE IN 16 TAKES (FULL-SCREEN HORIZONTAL AUTO-ROLLING FILM)
+         SCENE 5.8: EDITORIAL PHOTO LOOP-DE-LOOP RIBBON (BEFORE 17 TAKES)
          ========================================================================== -->
-    <section id="scene-gallery" class="scene">
-        <div class="gallery-full-container">
-            <div class="badge-drama">FEATURING SHREYA · 16 DRAMA TAKES</div>
-            <h2 class="gallery-title">The Heroine In 16 Takes</h2>
-            <p class="gallery-subtitle">Continuous 35mm cinema reel · Tap any frame to inspect</p>
-
-            <div class="gallery-reel-controls">
-                <button class="hero-autoplay-btn playing" id="gallery-autoplay-btn" onclick="toggleGalleryAutoplay(event)">
-                    <span>❚❚ Pause Film</span>
+    <section id="scene-photo-loop" class="scene">
+        <div class="photo-loop-layout">
+            <div class="photo-loop-copy">
+                <h2 class="loop-title">
+                    Happy<br>
+                    Birthday<br>
+                    <span class="loop-title-accent">Shreya</span>
+                </h2>
+                <div class="loop-divider"></div>
+                <p class="loop-wish-text">
+                    Wishing you a day filled with love, laughter, and all the happiness your heart can hold. May this year bring you unending joy and unforgettable memories. Happy Birthday!
+                </p>
+                <button class="btn-cinema btn-gold loop-cta-btn" onclick="goToScene('scene-gallery')">
+                    <span>Enter 17 Takes 🎞️</span>
                 </button>
             </div>
-        </div>
 
-        <!-- Full-Width Side-by-Side 35mm Auto-Rolling Film Reel -->
-        <div class="horizontal-film-marquee" id="horizontal-film-marquee">
-            <div class="sprocket-horizontal sprocket-h-top" aria-hidden="true"></div>
-            <div class="film-marquee-viewport">
-                <div class="film-marquee-track" id="gallery-marquee-track">
-                    <!-- Populated dynamically with 16 takes (duplicated for seamless infinite roll) -->
-                </div>
+            <div class="photo-loop-stage" id="photo-loop-stage" aria-label="Looping Photo Ribbon">
+                <!-- 17 photo tiles animated along the loop-de-loop curve -->
             </div>
-            <div class="sprocket-horizontal sprocket-h-bottom" aria-hidden="true"></div>
+        </div>
+    </section>
+
+    <!-- ==========================================================================
+         SCENE 6: THE HEROINE IN 17 TAKES (DRAGGABLE POLAROID BOARD & BUTTERFLIES)
+         ========================================================================== -->
+    <section id="scene-gallery" class="scene">
+        <!-- Flying Butterflies Layer -->
+        <div id="butterfly-layer" class="butterfly-layer" aria-hidden="true"></div>
+
+        <div class="gallery-full-container">
+            <div class="badge-drama">FEATURING SHREYA · 17 DRAMA TAKES</div>
+            <h2 class="gallery-title polaroid-board-title">The Heroine In 17 Takes</h2>
+            <p class="gallery-subtitle polaroid-board-sub">Drag any Polaroid anywhere you like · Tap to inspect fullscreen ✨</p>
         </div>
 
-        <div class="gallery-nav-actions">
+        <!-- Full-Screen Free-Drag Polaroid Board -->
+        <div class="polaroid-board" id="polaroid-board">
+            <!-- Populated dynamically with 17 draggable Polaroids + pink heart pins -->
+        </div>
+
+        <div class="gallery-nav-actions polaroid-board-actions">
+            <button class="btn-cinema btn-replay polaroid-shuffle-btn" onclick="scatterPolaroids()">
+                <span>🔀 Shuffle Photos</span>
+            </button>
             <button class="btn-cinema btn-gold" onclick="proceedAfterGallery()">
                 <span>Open The Envelopes ✉️</span>
             </button>
@@ -391,7 +526,7 @@
                 <!-- Populated dynamically -->
             </div>
 
-            <button class="btn-cinema btn-gold" onclick="goToScene('scene-cake')" style="margin-top: 32px;">
+            <button class="btn-cinema btn-gold" onclick="goToScene('scene-twenty-tribute')" style="margin-top: 32px;">
                 <span>Bring Out The Birthday Cake 🎂</span>
             </button>
         </div>
@@ -412,33 +547,78 @@
     </section>
 
     <!-- ==========================================================================
+         SCENE 6.8: 19 -> 20 MILESTONE TRANSITION & HEARTFELT TRIBUTE NOTE
+         ========================================================================== -->
+    <section id="scene-twenty-tribute" class="scene">
+        <div class="twenty-tribute-wrapper">
+            <!-- Phase 1: Animated 19 -> 20 Flip -->
+            <div id="milestone-19-20" class="milestone-19-20">
+                <div class="badge-drama">MILESTONE UNLOCKED · TURNING TWENTY</div>
+                <div class="milestone-digits-stage">
+                    <span id="digit-19" class="milestone-num num-19">19</span>
+                    <span id="digit-arrow" class="milestone-arrow">➔</span>
+                    <span id="digit-20" class="milestone-num num-20">20</span>
+                </div>
+                <p id="milestone-caption" class="milestone-caption">Closing Chapter 19...</p>
+            </div>
+
+            <!-- Phase 2: Exact Heartfelt Note with Staggered Reveal -->
+            <div id="twenty-tribute-card" class="twenty-tribute-card" onclick="revealAllTributeLines()">
+                <div class="tribute-corner-deco deco-tl" aria-hidden="true">🍓🌸</div>
+                <div class="tribute-corner-deco deco-br" aria-hidden="true">💋🤍</div>
+                <div class="tribute-note-lines" id="twenty-tribute-lines">
+                    <!-- Paragraphs animated in sequentially from CONFIG.twentyTributeLines -->
+                </div>
+                <div class="tribute-cta-wrap" id="tribute-cta-wrap">
+                    <button class="btn-cinema btn-gold" onclick="event.stopPropagation(); goToScene('scene-cake');">
+                        <span>Light The 20th Cake 🎂 ➔</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================================================
          SCENE 7: BIRTHDAY CAKE & 20 CANDLES CLIMAX
          ========================================================================== -->
     <section id="scene-cake" class="scene">
         <div class="cake-theatrical-box">
             <div class="badge-drama">THE CLIMAX MOMENT · 20 YEARS OF SHREYA</div>
             <h2 class="cake-headline">Make A Wish, Heroine!</h2>
-            <p id="cake-instruction" class="cake-subtext">Tap each candle to blow it out · Make a big wish before the lights go wild</p>
+            <p id="cake-instruction" class="cake-subtext">Close your eyes, make a wish, and tap each candle to blow it out ✨</p>
+
+            <div id="cake-wish-counter" class="cake-wish-counter">🕯️ 5 Candles Lit · Tap to Blow</div>
 
             <div class="cake-3d-stage">
+                <div id="cake-ambient-glow" class="cake-ambient-glow"></div>
                 <div class="cake-table-surface"></div>
                 <div class="cake-plate"></div>
 
                 <div class="cake-assembly">
-                    <div class="cake-topper-20">20</div>
-
-                    <div class="cake-candles-row" id="cake-candles-row">
-                        <div class="candle" data-idx="0" onclick="blowCandle(0)"><div class="smoke-wisp"></div><div class="flame"></div><div class="wick"></div><div class="wax"></div></div>
-                        <div class="candle" data-idx="1" onclick="blowCandle(1)"><div class="smoke-wisp"></div><div class="flame"></div><div class="wick"></div><div class="wax"></div></div>
-                        <div class="candle" data-idx="2" onclick="blowCandle(2)"><div class="smoke-wisp"></div><div class="flame"></div><div class="wick"></div><div class="wax"></div></div>
-                        <div class="candle" data-idx="3" onclick="blowCandle(3)"><div class="smoke-wisp"></div><div class="flame"></div><div class="wick"></div><div class="wax"></div></div>
-                        <div class="candle" data-idx="4" onclick="blowCandle(4)"><div class="smoke-wisp"></div><div class="flame"></div><div class="wick"></div><div class="wax"></div></div>
+                    <div class="cake-topper-wrap">
+                        <span class="topper-sparkle s1" aria-hidden="true">✦</span>
+                        <div class="cake-topper-20">20</div>
+                        <span class="topper-sparkle s2" aria-hidden="true">✦</span>
                     </div>
 
-                    <div class="cake-layer layer-top"><div class="frosting-drips"></div></div>
-                    <div class="cake-layer layer-middle"><div class="frosting-drips"></div></div>
-                    <div class="cake-layer layer-bottom"><div class="frosting-drips"></div></div>
+                    <div class="cake-candles-row" id="cake-candles-row">
+                        <div class="candle" data-idx="0" role="button" tabindex="0" onclick="blowCandle(0)"><div class="smoke-wisp"></div><div class="flame"></div><div class="wick"></div><div class="wax"></div></div>
+                        <div class="candle" data-idx="1" role="button" tabindex="0" onclick="blowCandle(1)"><div class="smoke-wisp"></div><div class="flame"></div><div class="wick"></div><div class="wax"></div></div>
+                        <div class="candle" data-idx="2" role="button" tabindex="0" onclick="blowCandle(2)"><div class="smoke-wisp"></div><div class="flame"></div><div class="wick"></div><div class="wax"></div></div>
+                        <div class="candle" data-idx="3" role="button" tabindex="0" onclick="blowCandle(3)"><div class="smoke-wisp"></div><div class="flame"></div><div class="wick"></div><div class="wax"></div></div>
+                        <div class="candle" data-idx="4" role="button" tabindex="0" onclick="blowCandle(4)"><div class="smoke-wisp"></div><div class="flame"></div><div class="wick"></div><div class="wax"></div></div>
+                    </div>
+
+                    <div class="cake-layer layer-top"><div class="frosting-drips"></div><div class="cake-pearl-trim"></div></div>
+                    <div class="cake-layer layer-middle"><div class="frosting-drips"></div><div class="cake-pearl-trim"></div></div>
+                    <div class="cake-layer layer-bottom"><div class="frosting-drips"></div><div class="cake-pearl-trim"></div></div>
                 </div>
+            </div>
+
+            <div id="cake-blow-all-wrap" class="cake-blow-all-wrap">
+                <button class="cake-blow-all-btn" onclick="blowAllCandles()">
+                    <span>🌬️ Blow All Candles</span>
+                </button>
             </div>
 
             <div id="cake-celebration-banner" class="cake-celebration-banner" style="display: none;">
@@ -448,9 +628,32 @@
 
             <div id="cake-continue-wrap" class="cake-continue-wrap" style="display: none; margin-top: 24px;">
                 <button class="btn-cinema btn-gold" onclick="proceedAfterCake()">
-                    <span>Roll End Credits 🎬</span>
+                    <span>See Your Birthday Blessing ✨</span>
                 </button>
             </div>
+        </div>
+    </section>
+
+    <!-- ==========================================================================
+         SCENE 7.5: GRAND 17-PHOTO MOSAIC & FINAL BIRTHDAY BLESSING
+         ========================================================================== -->
+    <section id="scene-finale-mosaic" class="scene">
+        <div class="mosaic-bg-wall" id="mosaic-bg-wall" aria-hidden="true">
+            <!-- Populated dynamically with all 17 photos animated in a glowing floating mosaic -->
+        </div>
+
+        <div class="glass-box mosaic-blessing-card shimmer-card">
+            <div class="badge-drama">CHAPTER 20 · FOR SHREYA</div>
+            <h2 class="mosaic-title">Every Moment With You</h2>
+            <div class="mosaic-wish-lines" id="mosaic-wish-lines">
+                <p class="mosaic-line">Twenty years of bringing light, laughter, and pure magic into this world.</p>
+                <p class="mosaic-line">Every single memory glowing around you is proof of how unforgettable you are — your smile, your warmth, your drama, and your golden heart.</p>
+                <p class="mosaic-line">May your 20th chapter overflow with peace, endless success, and every dream you've ever whispered to the stars.</p>
+                <p class="mosaic-line mosaic-signoff">Happy 20th Birthday, Madam Jii. Always in your corner! ❤️✨</p>
+            </div>
+            <button class="btn-cinema btn-gold" onclick="goToScene('scene-credits')" style="margin-top: 24px;">
+                <span>Roll End Credits 🎬</span>
+            </button>
         </div>
     </section>
 
@@ -474,8 +677,8 @@
                 <audio id="voice-audio-el" preload="none"></audio>
             </div>
 
-            <button class="btn-cinema btn-gold" onclick="goToScene('scene-credits')" style="margin-top: 28px;">
-                <span>Roll End Credits 🎬</span>
+            <button class="btn-cinema btn-gold" onclick="goToScene('scene-finale-mosaic')" style="margin-top: 28px;">
+                <span>See Your Birthday Blessing ✨</span>
             </button>
         </div>
     </section>
