@@ -631,7 +631,7 @@ body.theme-blossom #confetti-canvas {
     cursor: pointer;
     margin: 0 auto;
 }
-.screenplay-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid rgba(255, 255, 255, 0.12); padding-bottom: 12px; margin-bottom: 20px; }
+.screenplay-header { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; padding-right: 84px; border-bottom: 1px solid rgba(255, 255, 255, 0.12); padding-bottom: 12px; margin-bottom: 20px; }
 .screenplay-slug { font-family: var(--font-mono); font-size: 0.82rem; color: var(--gold); letter-spacing: 2px; font-weight: 700; }
 .screenplay-polaroid-thumb {
     position: absolute; top: -24px; right: 24px; width: 74px; height: 88px; background: #fff;
@@ -697,7 +697,7 @@ body.theme-blossom #confetti-canvas {
 /* Full-Width Side-by-Side 35mm Cinema Reel */
 .horizontal-film-marquee {
     position: relative;
-    width: 100vw;
+    width: 100%;
     background: #09080c;
     border-top: 2px solid #28242e;
     border-bottom: 2px solid #28242e;
@@ -901,7 +901,7 @@ body.theme-blossom #confetti-canvas {
 
 #scene-credits { overflow: hidden; position: relative; padding-bottom: 125px; }
 .credits-skip-btn {
-    position: fixed; bottom: calc(82px + var(--safe-bottom)); left: 50%; transform: translateX(-50%);
+    position: fixed; bottom: calc(68px + var(--lb-h, 0px) + var(--safe-bottom)); left: 50%; transform: translateX(-50%);
     padding: 6px 16px; border-radius: 20px; background: rgba(255, 255, 255, 0.12);
     backdrop-filter: blur(10px); border: 1px solid rgba(255, 255, 255, 0.25); color: rgba(255, 255, 255, 0.8);
     font-size: 0.72rem; letter-spacing: 1px; cursor: pointer; z-index: 30;
@@ -935,7 +935,7 @@ body.theme-blossom #confetti-canvas {
 /* ==========================================================================
    GLOBAL FOOTER, EASTER EGG & OST DOCK
    ========================================================================== */
-.global-footer { position: fixed; bottom: calc(14px + var(--safe-bottom)); left: 50%; transform: translateX(-50%); z-index: 1000; }
+.global-footer { position: fixed; bottom: calc(10px + var(--lb-h, 0px) + var(--safe-bottom)); left: 50%; transform: translateX(-50%); z-index: 1000; }
 .easter-egg-heart { font-size: 1.3rem; cursor: pointer; display: inline-block; transition: transform 0.2s ease; user-select: none; }
 .easter-egg-heart:hover { transform: scale(1.3); }
 .easter-egg-heart.pulse { animation: heartSoftPulse 1.8s infinite ease-in-out; }
@@ -946,9 +946,9 @@ body.theme-blossom #confetti-canvas {
 .easter-card { background: #140d12; border: 1px solid var(--gold); border-radius: 28px; max-width: 460px; width: 100%; padding: 36px 28px; text-align: center; box-shadow: 0 30px 80px rgba(0, 0, 0, 0.95); }
 
 .cinematic-ost-dock {
-    position: fixed; bottom: calc(18px + var(--safe-bottom)); right: calc(18px + var(--safe-right));
+    position: fixed; bottom: calc(10px + var(--lb-h, 0px) + var(--safe-bottom)); right: calc(18px + var(--safe-right));
     background: rgba(18, 14, 20, 0.88); backdrop-filter: blur(16px); border: 1px solid var(--glass-border);
-    border-radius: 24px; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6); z-index: 996; overflow: hidden; max-width: 280px;
+    border-radius: 24px; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6); z-index: 1000; overflow: hidden; max-width: 280px;
 }
 .ost-dock-header { display: flex; align-items: center; gap: 10px; padding: 8px 14px; cursor: pointer; }
 .ost-dock-disc { font-size: 1.1rem; animation: discSpin 4s infinite linear paused; }
@@ -1003,9 +1003,10 @@ body.device-touch .time-card:hover {
     .pin-key { width: 56px; height: 56px; font-size: 1.2rem; }
 
     /* Screenplay polaroid & header fit */
+    .screenplay-header { padding-right: 68px; }
     .screenplay-polaroid-thumb { width: 58px; height: 70px; top: -18px; right: 14px; }
     .screenplay-polaroid-thumb img { height: 48px; }
-    .screenplay-slug { font-size: 0.72rem; max-width: 68%; }
+    .screenplay-slug { font-size: 0.72rem; max-width: 100%; }
 
     /* Cake fit without horizontal overflow */
     .cake-3d-stage { transform: scale(0.88); transform-origin: center top; margin-bottom: 10px; }
@@ -1018,9 +1019,10 @@ body.device-touch .time-card:hover {
     .lightbox-close-btn { top: 12px; right: 12px; width: 38px; height: 38px; }
 
     /* Dock & credits skip button spacing */
-    .cinematic-ost-dock { max-width: 175px; bottom: calc(10px + var(--safe-bottom)); right: calc(10px + var(--safe-right)); }
+    .cinematic-ost-dock { max-width: 158px; bottom: calc(8px + var(--lb-h, 0px) + var(--safe-bottom)); right: calc(10px + var(--safe-right)); }
     .ost-dock-artist { display: none; }
-    .credits-skip-btn { bottom: calc(68px + var(--safe-bottom)); }
+    .global-footer { bottom: calc(10px + var(--lb-h, 0px) + var(--safe-bottom)); }
+    .credits-skip-btn { bottom: calc(64px + var(--lb-h, 0px) + var(--safe-bottom)); }
 }
 
 /* Very small phones (<= 359px) */
@@ -1028,6 +1030,7 @@ body.device-touch .time-card:hover {
     .cake-3d-stage { transform: scale(0.76); }
     .pin-key { width: 48px; height: 48px; font-size: 1.05rem; }
     .countdown-timer-grid { gap: 5px; }
+    .global-footer { left: calc(14px + var(--safe-left)); transform: none; }
 }
 
 /* Short / Landscape screens (e.g. rotated phone or compact laptop) */
