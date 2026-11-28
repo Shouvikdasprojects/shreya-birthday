@@ -21,7 +21,7 @@ const CONFIG = {
         title: "Ja tebia liubliu",
         artist: "Adriano Celentano",
         youtubeId: "aNArLodcVMU",
-        introStart: 0,
+        introStart: 46,
         letterVolume: 35,
         cakeVolume: 85,
         creditsVolume: 95
@@ -183,6 +183,7 @@ window.onYouTubeIframeAPIReady = function() {
             videoId: vidId,
             playerVars: {
                 autoplay: 0,
+                start: CONFIG.song.introStart || 0,
                 controls: 1,
                 loop: 1,
                 playlist: vidId,
@@ -219,7 +220,12 @@ window.onYouTubeIframeAPIReady = function() {
                         if (dock) dock.classList.remove("playing");
                     } else if (event.data === YT.PlayerState.ENDED) {
                         // Ensure continuous replay so "yes, yes, I love you" never cuts off
-                        try { ytPlayer.playVideo(); } catch (e) {}
+                        try {
+                            if ((CONFIG.song.introStart || 0) > 0 && typeof ytPlayer.seekTo === "function") {
+                                ytPlayer.seekTo(CONFIG.song.introStart, true);
+                            }
+                            ytPlayer.playVideo();
+                        } catch (e) {}
                     }
                 },
                 onError: () => {
